@@ -175,7 +175,7 @@ footer.site.en{color:var(--navy-ink);}
 <h1>ライフアライメント診断 詳細版</h1>
 <p class="lead">5つの領域と、その中にある15の要素を測る詳細版です。簡易版（15問）では見えない「どの要素に現在地があるか」まで並べて見ます。<span class="soft">スコアは良い・悪いの判定ではなく、今の状態を写す数字です。</span></p>
 <div class="band-stats">
-<span>全 <b>45</b> 問・約5分</span>
+<span>全 <b>72</b> 問・約8分</span>
 <span><b>5</b> 領域 × <b>3</b> 要素（15要素）</span>
 <span>結果はその場で表示</span>
 </div>
@@ -296,7 +296,7 @@ footer.site.en{color:var(--navy-ink);}
 </div>
 <ul class="intro-list">
 <li><span class="n en">01</span><span>アクセスコードを入力する。詳細版は購入者向けの診断です。購入時に案内されたアクセスコードで開きます。</span></li>
-<li><span class="n en">02</span><span>全45問にA／Bで答える。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。問いは5つの領域から順不同で出て、領域名や要素名は表示されません。</span></li>
+<li><span class="n en">02</span><span>全72問にA／Bで答える（5領域45問＋行動の傾向27問）。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。問いは5つの領域から順不同で出て、領域名や要素名は表示されません。</span></li>
 <li><span class="n en">03</span><span>五角形と要素別の結果を見る。5つの領域の五角形に加えて、15の要素それぞれのスコアと「何を見ているか」をその場で表示します。結果はコピー／テキストファイルで保存できます。</span></li>
 </ul>
 </section>
@@ -323,10 +323,10 @@ footer.site.en{color:var(--navy-ink);}
 <div class="sec-head">
 <span class="sec-no en">01</span>
 <h2>診断について<span class="en">HOW IT WORKS</span></h2>
-<p>全45問・約5分。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。選ぶとそのまま次の問いへ進みます。</p>
+<p>全72問・約8分。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。選ぶとそのまま次の問いへ進みます。</p>
 </div>
 <ul class="intro-list">
-<li><span class="n en">45</span><span>問いは5つの領域から順不同で出ます。領域名や要素名は表示されません。直感で選んだ「今」が、そのまま現在地になります。</span></li>
+<li><span class="n en">72</span><span>問いは5つの領域から順不同で出ます。領域名や要素名は表示されません。直感で選んだ「今」が、そのまま現在地になります。</span></li>
 <li><span class="n en">A—B</span><span>5段階の目安は、Aにかなり近い／Aに近い／どちらともいえない／Bに近い／Bにかなり近い。正解はありません。</span></li>
 <li><span class="n en">15</span><span>結果では、5つの領域の五角形に加えて、15の要素それぞれのスコアと「何を見ているか」を表示します。</span></li>
 </ul>
@@ -342,7 +342,7 @@ footer.site.en{color:var(--navy-ink);}
 <h2>詳細診断<span class="en">DETAILED ASSESSMENT</span></h2>
 </div>
 <div class="quiz-body" id="questionView">
-<div class="q-meta"><span class="q-count en" id="qCount">Q 01 / 45</span></div>
+<div class="q-meta"><span class="q-count en" id="qCount">Q 01 / 72</span></div>
 <div class="progress-seg" id="progressSeg" aria-hidden="true"></div>
 <div id="qAnim">
 <p class="q-text" id="qText"></p>
@@ -366,7 +366,7 @@ footer.site.en{color:var(--navy-ink);}
 <div class="sec-head">
 <span class="sec-no en">03</span>
 <h2>結果<span class="en">YOUR ALIGNMENT — DETAILED</span></h2>
-<p>5つの領域と15の要素の現在地です。数字は順位づけではなく、今の状態を並べて見るためのものです。</p>
+<p>5つの領域と15の要素の現在地に加えて、行動が止まる理由・報酬設計・再開設計です。数字は順位づけではなく、今の状態を並べて見るためのものです。</p>
 </div>
 <div class="result-score"><span id="totalScore">0</span><small class="of"> / 100</small></div>
 <p class="result-lead">総合スコアは5領域の平均です。下に、領域ごとのスコアと、その中にある3つの要素のスコアを並べています。各要素の「何を見ているか」とあわせて読んでください。</p>
@@ -376,6 +376,7 @@ footer.site.en{color:var(--navy-ink);}
 <figcaption class="en">5 AREAS — PENTAGON</figcaption>
 </figure>
 <div id="domainResults"></div>
+<div id="detailReport"></div>
 </div>
 <div class="result-actions">
 <button class="btn" id="copyBtn" type="button">結果をコピーする</button>
@@ -882,6 +883,89 @@ var STEPS = [
 {v:1, label:"Bにかなり近い"}
 ];
 
+
+/* ---- detail questions: switches / avoidance / risk / environment / history ---- */
+var DETAIL_QUESTIONS = [
+{id:"sw_up",cat:"switch",key:"向上",t:"何かができるようになっていく実感は",A:"大きな原動力になる",B:"あまり原動力にならない"},
+{id:"sw_ch",cat:"switch",key:"挑戦",t:"少し難しい課題や記録更新は",A:"燃える",B:"避けたい"},
+{id:"sw_au",cat:"switch",key:"自律",t:"やり方を自分で決められることは",A:"とても大事",B:"決めてもらう方が楽"},
+{id:"sw_ap",cat:"switch",key:"承認",t:"誰かに見てもらい、認められることは",A:"大きな原動力になる",B:"あまり関係ない"},
+{id:"sw_fu",cat:"switch",key:"充実",t:"五感で楽しめるご褒美や充実感は",A:"行動の支えになる",B:"あまり支えにならない"},
+{id:"sw_st",cat:"switch",key:"安定",t:"崩れない仕組みや安心感は",A:"とても大事",B:"変化がある方がよい"},
+{id:"sw_co",cat:"switch",key:"貢献",t:"誰かの役に立った実感は",A:"大きな原動力になる",B:"あまり関係ない"},
+{id:"sw_rw",cat:"switch",key:"報酬",t:"金額や特典に換算できる成果は",A:"大きな原動力になる",B:"あまり関係ない"},
+{id:"goal_money",cat:"goal",key:"報酬",t:"今の目標は主に",A:"金額・報酬で測っている",B:"金額では測っていない"},
+{id:"goal_stable",cat:"goal",key:"安定",t:"今の目標は主に",A:"安定・安心で測っている",B:"安定では測っていない"},
+{id:"goal_growth",cat:"goal",key:"向上",t:"今の目標は主に",A:"成長・できるようになったことで測っている",B:"成長では測っていない"},
+{id:"goal_approval",cat:"goal",key:"承認",t:"今の目標は主に",A:"周囲の評価・反応で測っている",B:"評価では測っていない"},
+{id:"av_careful",cat:"avoid",key:"慎重性",t:"始める前に",A:"確認が終わらず着手が遅れがち",B:"まず始めてから調整する"},
+{id:"av_stuck",cat:"avoid",key:"執着性",t:"うまくいかないとき",A:"同じやり方にこだわりがち",B:"切り替えるのが早い"},
+{id:"av_perfect",cat:"avoid",key:"完璧主義",t:"出す・見せる基準は",A:"完成形に近くないと出せない",B:"途中でも出せる"},
+{id:"av_recover",cat:"avoid",key:"立ち直りの遅さ",t:"失敗や停滞のあと",A:"再開まで時間がかかる",B:"すぐ戻れる"},
+{id:"risk_mood",cat:"risk",key:"気分変動",t:"調子の波は",A:"大きく、行動に影響する",B:"小さく、あまり影響しない"},
+{id:"risk_commit",cat:"risk",key:"非コミット",t:"自分との約束は",A:"守れないことが多い",B:"だいたい守れる"},
+{id:"risk_pess",cat:"risk",key:"悲観",t:"先のことを考えると",A:"悪い方に考えがち",B:"何とかなると思える"},
+{id:"risk_self",cat:"risk",key:"自己否定",t:"止まってしまったとき",A:"自分を責めがち",B:"責めずに次を考えられる"},
+{id:"env_time",cat:"env",key:"時間不足",t:"今の生活で使える時間は",A:"かなり限られている",B:"ある程度確保できる"},
+{id:"env_sleep",cat:"env",key:"睡眠不足",t:"睡眠は",A:"不足しがち",B:"足りている"},
+{id:"env_support",cat:"env",key:"サポート不足",t:"周囲のサポートは",A:"ほとんどない",B:"ある"},
+{id:"env_cost",cat:"env",key:"準備コスト",t:"行動の準備や移動のコストは",A:"重い",B:"軽い"},
+{id:"hist_stop",cat:"history",key:"止まった経験",t:"続けようとした行動が",A:"止まった経験がある",B:"あまり止まらない"},
+{id:"hist_long",cat:"history",key:"止まると長い",t:"一度止まると",A:"再開まで長くかかる",B:"すぐ再開できる"},
+{id:"hist_external",cat:"history",key:"外部のきっかけ",t:"再開のきっかけは",A:"誰か・締切など外部が多い",B:"自分で決めて再開できる"}
+];
+var REWARD_MAP = {
+"承認":["誰かに見てもらう","記録を共有する、報告先を決める"],
+"自律":["自分で決める余白を残す","メニューを自分で選ぶ、やらない日も自分で決める"],
+"挑戦":["難易度と記録更新","前回比、レベル分け、期限つきの挑戦"],
+"向上":["成長の可視化","できるようになったことの蓄積表示"],
+"充実":["五感のご褒美","行動とセットにする楽しみを先に決める"],
+"安定":["崩れない仕組み","固定の時間・場所、最低ラインの設定"],
+"貢献":["誰かの役に立った実感","届いた反応の記録、相手の変化のメモ"],
+"報酬":["金額・特典への換算","積み上げを金額換算して見せる"]
+};
+var RESTART_MAP = {
+"悲観":"小さく再開する。最低ライン（1分、1回）だけを約束にする",
+"非コミット":"期限と約束を置く。報告先と日時を先に決める",
+"完璧主義":"「途中でも出す」基準を先に決める。完成度の下限を下げる",
+"慎重性":"確認項目をチェックリスト化し、確認が終わったら着手と決める",
+"立ち直りの遅さ":"停滞を前提に、再開日をカレンダーに先置きする",
+"気分変動":"調子の良い日に仕込み、悪い日は最低ラインだけにする",
+"執着性":"やり方を変える選択肢を先に3つ書き、止まったら切り替える",
+"自己否定":"止まった事実と自分の価値を分けて記録し、最小の再開だけを約束にする"
+};
+function detailScore(cat,key){
+var q=DETAIL_QUESTIONS.filter(function(x){return x.cat===cat&&x.key===key;})[0];
+return q&&answers[q.id]!=null? answers[q.id]/5*100 : 0;
+}
+function catItems(cat){
+return DETAIL_QUESTIONS.filter(function(x){return x.cat===cat;}).map(function(x){return {key:x.key,score:detailScore(cat,x.key)};}).sort(function(a,b){return b.score-a.score;});
+}
+function catAvg(cat){var a=catItems(cat);return a.reduce(function(s,x){return s+x.score;},0)/a.length;}
+function computeDetail(r){
+var switches=catItems("switch"), goals=catItems("goal");
+var top=switches.slice(0,2);
+var mapped={"向上":"向上","挑戦":"向上","承認":"承認","貢献":"承認","安定":"安定","報酬":"報酬"};
+var goalScore=mapped[top[0].key]?detailScore("goal",mapped[top[0].key]):40;
+var layer1=Math.max(0,Math.min(100,(top[0].score-goalScore)+50));
+var layer2=(catAvg("avoid")+catAvg("risk")+detailScore("history","止まった経験"))/3;
+var layer3=catAvg("env");
+var layers=[
+{name:"層1：報酬系のズレ",score:layer1,text:"スイッチは「"+top[0].key+"」と「"+top[1].key+"」が上位ですが、今の目標の測り方（最上位は「"+goals[0].key+"」）と合っていない可能性があります。やっても報酬感が返ってこないと、行動は止まりやすくなります。"},
+{name:"層2：回避の癖",score:layer2,text:"回避・リスク傾向の上位は「"+catItems("avoid")[0].key+"」「"+catItems("risk")[0].key+"」です。止まるのは怠けではなく、傾向による回避として出ている可能性があります。"},
+{name:"層3：環境との相性",score:layer3,text:"環境負荷の上位は「"+catItems("env")[0].key+"」です。今のフェーズでは行動1回あたりのコストが重く、頻度を落とすか形を変えないと続かない可能性があります。能力の問題ではなく環境の問題として見てください。"}
+].sort(function(a,b){return b.score-a.score;});
+var restartKey=catItems("avoid").concat(catItems("risk")).sort(function(a,b){return b.score-a.score;})[0].key;
+var vals=Object.keys(answers).map(function(k){return answers[k];});
+var counts={}; vals.forEach(function(v){counts[v]=(counts[v]||0)+1;});
+var maxShare=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}))/vals.length;
+var reliability=Math.max(0,Math.min(10,Math.round(9-(maxShare>0.7?3:maxShare>0.55?1.5:0))));
+var thinking=Math.round((r.domains[2]+r.sub[3][1])/2);
+var execution=Math.round((r.sub[2][1]+(100-detailScore("history","止まると長い")))/2);
+var type=(thinking>=60&&execution>=60)?"構想実現型":(thinking>=60?"洞察分析型":(execution>=60?"実行推進型":"実務運用型"));
+return {switches:switches,top:top,goals:goals,layers:layers,restartKey:restartKey,reliability:reliability,thinking:thinking,execution:execution,type:type};
+}
+
 /* ---- state ---- */
 var order = []; // shuffled question indices
 var answers = {}; // question id -> value 1..5
@@ -920,7 +1004,7 @@ var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
 return arr;
 }
 function startQuiz(){
-order = shuffle(QUESTIONS.map(function(_, i){ return i;}));
+order = shuffle(QUESTIONS.map(function(_, i){ return i;})).concat(shuffle(DETAIL_QUESTIONS.map(function(_, i){ return QUESTIONS.length + i;})));
 answers = {};
 pos = 0;
 introView.hidden = true;
@@ -936,14 +1020,14 @@ order.forEach(function(){ var s = document.createElement("i"); progressSeg.appen
 }
 function pad(n){ return (n < 10? "0": "") + n;}
 function renderQuestion(){
-var q = QUESTIONS[order[pos]];
+var q = order[pos] < QUESTIONS.length ? QUESTIONS[order[pos]] : DETAIL_QUESTIONS[order[pos] - QUESTIONS.length];
 qText.textContent = q.t;
 choiceA.textContent = q.A;
 choiceB.textContent = q.B;
-qCount.innerHTML = "Q " + pad(pos + 1) + " / " + QUESTIONS.length;
+qCount.innerHTML = "Q " + pad(pos + 1) + " / " + order.length;
 var segs = progressSeg.children;
 for (var i = 0; i < segs.length; i++) {
-var qi = QUESTIONS[order[i]];
+var qi = order[i] < QUESTIONS.length ? QUESTIONS[order[i]] : DETAIL_QUESTIONS[order[i] - QUESTIONS.length];
 segs[i].className = answers[qi.id]!= null? "done": (i === pos? "now": "");
 }
 backBtn.disabled = pos === 0;
@@ -1136,6 +1220,31 @@ lines.push("");
 wrap.appendChild(card);
 });
 
+
+var det = computeDetail(r);
+var dr = el("detailReport"); dr.innerHTML = "";
+function detailCard(title, bodyHtml){
+var c=document.createElement("article"); c.className="domain-card";
+var h=document.createElement("div"); h.className="domain-head";
+var h3=document.createElement("h3"); h3.textContent=title; h.appendChild(h3); c.appendChild(h);
+var d=document.createElement("div"); d.innerHTML=bodyHtml; c.appendChild(d); dr.appendChild(c);
+}
+detailCard("タイプと2軸スコア","<p class='domain-def'>タイプ：<b>"+det.type+"</b>（思考整理力 "+det.thinking+" × 実行力 "+det.execution+"）</p><p class='elem-line'>表の顔はタイプと2軸、5領域×3要素の詳細は上の現在地で見ます。優劣ではなく、今の環境・フェーズとの相性として読んでください。</p>");
+var layersHtml="<p class='domain-def'>主因は <b>"+det.layers[0].name+"</b> です。断定ではなく、傾向として出ている組み合わせです。</p>";
+det.layers.forEach(function(l){layersHtml+="<div class='elem'><div class='elem-head'><h4>"+l.name+"</h4><span class='elem-score'>"+Math.round(l.score)+"<small> / 100</small></span></div><p class='elem-line'>"+l.text+"</p></div>";});
+detailCard("行動が止まる理由（3層）",layersHtml);
+var rewardHtml="<p class='domain-def'>あなたのスイッチ上位2つは「"+det.top[0].key+"」「"+det.top[1].key+"」です。</p>";
+det.top.forEach(function(t){rewardHtml+="<div class='elem'><div class='elem-head'><h4>"+t.key+"</h4></div><p class='elem-line'>報酬の置き方："+REWARD_MAP[t.key][0]+"。仕掛けの例："+REWARD_MAP[t.key][1]+"。</p></div>";});
+rewardHtml+="<p class='elem-line'><b>即時報酬</b>（行動直後）：チェック、スタック、記録など、その場で返るものを対象行動ごとに1つ置く。<br><b>遅延報酬</b>（長期）：数値の変化や完成形は、月1回など分けて測る。遅延報酬だけに頼ると、成果が出るまでの期間に止まりやすくなります。</p>";
+detailCard("報酬設計",rewardHtml);
+detailCard("再開設計","<p class='domain-def'>止まらないことではなく、止まっても戻れることを設計します。</p><p class='elem-line'><b>止まったサイン</b>：3日空いたら止まったとみなす。<br><b>再開の第一歩</b>："+RESTART_MAP[det.restartKey]+"。<br><b>仕掛け</b>：通知・報告先・環境の整え方を、再開日と一緒に先に決めておく。</p>");
+detailCard("回答信頼スコアと読み方","<p class='domain-def'>回答信頼スコア：<b>"+det.reliability+" / 10</b>（初期基準）。</p><p class='elem-line'>自己申告に基づく傾向であり、成果を保証するものではありません。医療・心理の診断でもありません。測れるものは記録と数値で、測れないもの（コーリング、自己実現、貢献の実感）は本人の言葉と振り返りで扱ってください。「違う」と感じた項目は、次回の振り返り材料としてメモしておくと判定が育ちます。</p>");
+lines.push("タイプ: "+det.type+"（思考整理力 "+det.thinking+" × 実行力 "+det.execution+"）");
+lines.push("行動が止まる理由・主因: "+det.layers[0].name+" — "+det.layers[0].text);
+lines.push("スイッチ上位: "+det.top[0].key+"、"+det.top[1].key);
+lines.push("再開設計: "+RESTART_MAP[det.restartKey]);
+lines.push("回答信頼スコア: "+det.reliability+" / 10（初期基準）");
+lines.push("");
 lines.push("※ スコアは良い・悪いの判定ではなく、今の状態を写す数字です。");
 lastText = lines.join("\n");
 resultView.scrollIntoView({block:"start"});
