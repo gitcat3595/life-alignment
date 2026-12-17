@@ -1601,7 +1601,8 @@
                 font-size: 28px;
             }
         }
-    </style>
+    .matrix-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}.matrix-table th,.matrix-table td{border:1px solid rgba(16,46,58,.14);padding:7px;text-align:center;vertical-align:top}.matrix-table th{background:rgba(16,46,58,.05)}.matrix-table td.cat{text-align:left;font-weight:700}.cell-big{font-size:18px;font-weight:800}.cell-meta{opacity:.72;line-height:1.5}.gap-high{background:#fff1f1;outline:2px solid #d8232a;outline-offset:-2px}.pair-block{margin:18px 0}.pair-label{font-weight:800;margin:0 0 8px}
+</style>
 </head>
 <body class="preview-concept">
     <div class="container">
@@ -1616,10 +1617,10 @@
             <div class="hero-copy">
                 <div class="hero-pill">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9"/><path d="M12 13l3 2"/><path d="M9 3h6"/></svg>
-                    <span id="heroPillText">自分のバランスを1 分で可視化</span>
+                    <span id="heroPillText">重視×充足のギャップを約3分で可視化</span>
                 </div>
                 <h1 id="heroTitle"><span class="title-accent">「今」</span>と<span class="title-accent">「理想」</span>の<br>ギャップは<br>どれくらい？</h1>
-                <p id="heroLead">5つの領域から、今の自分のバランスを見るかんたんなセルフチェックです。</p>
+                <p id="heroLead">5つの領域をカテゴリ×要素で見て、重視しているのに満たされていないギャップを出すセルフチェックです。</p>
             </div>
             <div class="hero-action">
                 <button class="button" id="heroStartButton" onclick="startTest()">診断をはじめる</button>
@@ -1637,9 +1638,9 @@
         <div class="content">
             <!-- Start Screen -->
             <div class="start-screen" id="startScreen">
-                <p id="startLead">5つの領域から、今の自分のバランスを見るかんたんなセルフチェックです。</p>
+                <p id="startLead">5つの領域をカテゴリ×要素で見て、重視しているのに満たされていないギャップを出すセルフチェックです。</p>
 
-                <div class="completion-time" id="completionTime">たった1 分で完了！</div>
+                <div class="completion-time" id="completionTime">約3分で完了！</div>
 
                 <div class="info-box category-card">
                     <h3 id="categoryHeading">診断内容</h3>
@@ -1649,35 +1650,35 @@
                                 <svg viewBox="0 0 24 24"><path d="M20.4 5.6c-1.6-1.5-4.1-1.4-5.6.2L12 8.8 9.2 5.8C7.7 4.2 5.2 4.1 3.6 5.6 2 7.1 1.9 9.7 3.4 11.3L12 20l8.6-8.7c1.5-1.6 1.4-4.2-.2-5.7z"/></svg>
                             </div>
                             <div class="category-name" id="categoryHealthName">健康（HEALTH）</div>
-                            <div class="category-desc" id="categoryHealthDesc">身体的、メンタル的なウェルビーイング</div>
+                            <div class="category-desc" id="categoryHealthDesc">体・心・生活リズム × 状態・回復・習慣</div>
                         </li>
                         <li>
                             <div class="category-icon">
                                 <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19c.8-3 2.6-4.5 5-4.5s4.2 1.5 5 4.5"/><path d="M13.5 16c.8-1.5 2-2.2 3.7-2.2 1.9 0 3.2 1 3.8 3"/></svg>
                             </div>
                             <div class="category-name" id="categoryRelationshipName">人間関係（RELATIONSHIP）</div>
-                            <div class="category-desc" id="categoryRelationshipDesc">パートナー、家族、友人、仕事やコミュニティーなどのつながり</div>
+                            <div class="category-desc" id="categoryRelationshipDesc">家族・パートナー・周りとの関わり × love & intimacy・trust・time・support</div>
                         </li>
                         <li>
                             <div class="category-icon">
                                 <svg viewBox="0 0 24 24"><path d="M6 20V4"/><path d="M6 5h10l-1.5 4L16 13H6"/></svg>
                             </div>
-                            <div class="category-name" id="categoryAmbitionName">目標（AMBITION）</div>
-                            <div class="category-desc" id="categoryAmbitionDesc">自己実現ややりたいこと</div>
+                            <div class="category-name" id="categoryAmbitionName">目標（AMBITIONS）</div>
+                            <div class="category-desc" id="categoryAmbitionDesc">やりたいこと・仕事・挑戦・学び</div>
                         </li>
                         <li>
                             <div class="category-icon">
                                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2.2 5.1-4.8 1.9 2.2-5.1 4.8-1.9z"/></svg>
                             </div>
-                            <div class="category-name" id="categoryPurposeName">使命（PURPOSE）</div>
-                            <div class="category-desc" id="categoryPurposeDesc">負っている義務ややるべきこと</div>
+                            <div class="category-name" id="categoryPurposeName">責務（RESPONSIBILITY）</div>
+                            <div class="category-desc" id="categoryPurposeDesc">家族・仕事・社会への責務</div>
                         </li>
                         <li>
                             <div class="category-icon">
                                 <svg viewBox="0 0 24 24"><path d="M4 7.5h14.5A2.5 2.5 0 0 1 21 10v8H6.5A2.5 2.5 0 0 1 4 15.5v-8z"/><path d="M4 7.5V6a2 2 0 0 1 2-2h12"/><path d="M16 13h5"/></svg>
                             </div>
                             <div class="category-name" id="categoryFinanceName">お金（FINANCES）</div>
-                            <div class="category-desc" id="categoryFinanceDesc">経済的な安定や自由</div>
+                            <div class="category-desc" id="categoryFinanceDesc">収入・貯蓄・支出 × 安定・安心・自由</div>
                         </li>
                     </ul>
                 </div>
@@ -1689,12 +1690,12 @@
                             <span class="time-ring-icon">
                                 <svg viewBox="0 0 24 24" style="width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round;"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>
                             </span>
-                            <div class="time-ring-main" id="timeMain">約<span>1</span><span class="time-unit">分</span></div>
-                            <div class="time-ring-sub" id="timeSub">全15問（各領域3問ずつ）</div>
+                            <div class="time-ring-main" id="timeMain">約<span>3</span><span class="time-unit">分</span></div>
+                            <div class="time-ring-sub" id="timeSub">全15セル（各セルで重視・充足を回答）</div>
                         </div>
                     </div>
                     <div class="time-list">
-                        <div><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span id="timeList1">直感で答えるだけのかんたん設計</span></div>
+                        <div><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span id="timeList1">カテゴリ×要素ごとに重視と充足を分けて回答</span></div>
                         <div><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span id="timeList2">選択式で迷わず回答できます</span></div>
                         <div><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span id="timeList3">途中保存なしでサクッと完了</span></div>
                     </div>
@@ -1774,27 +1775,27 @@
         const I18N = {
             ja: {
                 pageTitle: 'ライフアライメント診断 | Life Alignment Assessment',
-                heroPillText: '自分のバランスを1 分で可視化',
+                heroPillText: '重視×充足のギャップを約3分で可視化',
                 heroTitle: '<span class="title-accent">「今」</span>と<span class="title-accent">「理想」</span>の<br>ギャップは<br>どれくらい？',
-                heroLead: '5つの領域から、今の自分のバランスを見るかんたんなセルフチェックです。',
+                heroLead: '5つの領域をカテゴリ×要素で見て、重視しているのに満たされていないギャップを出すセルフチェックです。',
                 heroStartButton: '診断をはじめる',
                 heroNote: '入力内容は保存されません',
-                startLead: '5つの領域から、今の自分のバランスを見るかんたんなセルフチェックです。',
-                completionTime: 'たった1 分で完了！',
+                startLead: '5つの領域をカテゴリ×要素で見て、重視しているのに満たされていないギャップを出すセルフチェックです。',
+                completionTime: '約3分で完了！',
                 categoryHeading: '診断内容',
                 timeHeading: '所要時間',
-                timeMain: '約<span>1</span><span class="time-unit">分</span>',
-                timeSub: '全15問（各領域3問ずつ）',
-                timeList1: '直感で答えるだけのかんたん設計',
+                timeMain: '約<span>3</span><span class="time-unit">分</span>',
+                timeSub: '全15セル（各セルで重視・充足を回答）',
+                timeList1: 'カテゴリ×要素ごとに重視と充足を分けて回答',
                 timeList2: '選択式で迷わず回答できます',
                 timeList3: '途中保存なしでサクッと完了',
                 timeStartButton: '診断をはじめる',
                 paidHeading: '個人向け詳細版',
-                paidLead: '毎月、自分の現在地を見直すための45問アセスメント。5つの領域を15の視点に分けて、A/Bのバー回答から今月の小さな行動につなげます。',
-                paidFeature1Value: '45問',
-                paidFeature1Label: 'A/Bバー回答',
-                paidFeature2Value: '15',
-                paidFeature2Label: 'サブスコア',
+                paidLead: '毎月、自分の現在地を見直すための詳細版。カテゴリ×要素48セルすべてで重要度と充足度を聞き、ギャップの大きいところから今月の小さな行動につなげます。',
+                paidFeature1Value: '48セル',
+                paidFeature1Label: '重視×充足',
+                paidFeature2Value: '48',
+                paidFeature2Label: 'ギャップ表示',
                 paidFeature3Value: '¥1,000',
                 paidFeature3Label: 'note/PDF想定',
                 paidStartButton: '詳細版をはじめる',
@@ -1820,7 +1821,7 @@
                 emailPlaceholder: 'メールアドレスを入力',
                 signupButton: '登録する',
                 pdfTitle: '詳細診断PDF',
-                pdfLead: '45問の個人向け詳細版、5領域の定義、リフレクション問いをPDFで保存できます。',
+                pdfLead: '48セルの個人向け詳細版、5領域のカテゴリ×要素マトリクス、リフレクション問いをPDFで保存できます。',
                 pdfButton: 'PDFをダウンロード',
                 retryButton: 'もう一度診断する',
                 signupSending: '登録しています...',
@@ -1829,11 +1830,11 @@
                 signupError: '送信できませんでした。少し時間をおいて再度お試しください。',
                 shareText: '「今」と「理想」のギャップを診断してみた！\n\nライフアライメント診断で、自分の5つの領域をチェック。',
                 categories: {
-                    health: { name: '健康（HEALTH）', resultName: '健康', radar: '健康', desc: '身体的、メンタル的なウェルビーイング' },
-                    relationship: { name: '人間関係（RELATIONSHIP）', resultName: '人間関係', radar: '人間\n関係', desc: 'パートナー、家族、友人、仕事やコミュニティーなどのつながり', resultDesc: '家族、友人、パートナーシップなど' },
-                    ambition: { name: '目標（AMBITION）', resultName: '目標', radar: '目標', desc: '自己実現ややりたいこと' },
-                    purpose: { name: '使命（PURPOSE）', resultName: '使命', radar: '使命', desc: '負っている義務ややるべきこと' },
-                    finance: { name: 'お金（FINANCES）', resultName: 'お金', radar: 'お金', desc: '経済的な安定や自由' }
+                    health: { name: '健康（HEALTH）', resultName: '健康', radar: '健康', desc: '体・心・生活リズム × 状態・回復・習慣' },
+                    relationship: { name: '人間関係（RELATIONSHIP）', resultName: '人間関係', radar: '人間\n関係', desc: '家族・パートナー・周りとの関わり × love & intimacy・trust・time・support', resultDesc: '家族、友人、パートナーシップなど' },
+                    ambition: { name: '目標（AMBITIONS）', resultName: '目標', radar: '目標', desc: 'やりたいこと・仕事・挑戦・学び' },
+                    purpose: { name: '責務（RESPONSIBILITY）', resultName: '責務', radar: '責務', desc: '家族・仕事・社会への責務と、その負担感・納得感・持続可能性' },
+                    finance: { name: 'お金（FINANCES）', resultName: 'お金', radar: 'お金', desc: '収入・貯蓄・支出 × 安定・安心・自由' }
                 },
                 overallTitles: [
                     [80, 'バランスはかなり良好です'],
@@ -1856,27 +1857,27 @@
             },
             en: {
                 pageTitle: 'Life Alignment Assessment',
-                heroPillText: 'See your life balance in 1 minute',
+                heroPillText: 'See your importance × fulfillment gaps in about 3 minutes',
                 heroTitle: 'How aligned are<br>your <span class="title-accent">now</span> and<br>your <span class="title-accent">ideal</span>?',
-                heroLead: 'A quick self-check across five life domains.',
+                heroLead: 'A self-check across five domains, by category × element, showing where what matters to you is not yet fulfilled.',
                 heroStartButton: 'Start now',
                 heroNote: 'Your answers are not saved',
-                startLead: 'A quick self-check across five life domains.',
-                completionTime: 'Done in just 1 minute',
+                startLead: 'A self-check across five domains, by category × element, showing where what matters to you is not yet fulfilled.',
+                completionTime: 'Done in about 3 minutes',
                 categoryHeading: '5 Domains of Life',
                 timeHeading: 'Time Needed',
-                timeMain: '1 minute',
-                timeSub: '15 questions, 3 per domain',
-                timeList1: 'Designed for quick, intuitive answers',
+                timeMain: 'About 3 minutes',
+                timeSub: '15 cells, importance and fulfillment for each',
+                timeList1: 'Importance and fulfillment answered separately for each category × element',
                 timeList2: 'Simple choices, no overthinking needed',
                 timeList3: 'Finish in one sitting, no saved drafts',
                 timeStartButton: 'Start now',
                 paidHeading: 'Personal Detailed Version',
-                paidLead: 'A 45-question monthly assessment using simple A/B slider answers across five life domains and 15 lenses.',
-                paidFeature1Value: '45 Qs',
-                paidFeature1Label: 'A/B slider',
-                paidFeature2Value: '15',
-                paidFeature2Label: 'sub-scores',
+                paidLead: 'A detailed monthly assessment covering all 48 category × element cells, asking importance and fulfillment separately to surface the largest gaps.',
+                paidFeature1Value: '48 cells',
+                paidFeature1Label: 'Importance × fulfillment',
+                paidFeature2Value: '48',
+                paidFeature2Label: 'gap scores',
                 paidFeature3Value: '¥1,000',
                 paidFeature3Label: 'note/PDF idea',
                 paidStartButton: 'Start detailed version',
@@ -1902,20 +1903,20 @@
                 emailPlaceholder: 'Enter your email',
                 signupButton: 'Sign up',
                 pdfTitle: 'Detailed Assessment PDF',
-                pdfLead: 'Save the 45-question personal version, domain definitions, and reflection prompts as a PDF.',
+                pdfLead: 'Save the 48-cell personal version, category × element matrices, and reflection prompts as a PDF.',
                 pdfButton: 'Download PDF',
                 retryButton: 'Take it again',
                 signupSending: 'Submitting...',
                 signupPending: 'This will send after the signup destination is configured.',
                 signupThanks: 'Thank you for signing up.',
                 signupError: 'Could not send. Please try again in a little while.',
-                shareText: 'I checked the gap between my now and my ideal.\n\nTry the Life Alignment Assessment and see your life balance in 1 minute.',
+                shareText: 'I checked the gap between my now and my ideal.\n\nTry the Life Alignment Assessment and see your importance × fulfillment gaps.',
                 categories: {
-                    health: { name: 'Health', resultName: 'Health', radar: 'Health', desc: 'Physical and mental well-being' },
-                    relationship: { name: 'Relationships', resultName: 'Relationships', radar: 'Relation\n-ships', desc: 'Connection with partners, family, friends, work, and community', resultDesc: 'Family, friends, partnerships, and community' },
-                    ambition: { name: 'Ambition', resultName: 'Ambition', radar: 'Ambition', desc: 'Self-realization and what you want to pursue' },
-                    purpose: { name: 'Purpose', resultName: 'Purpose', radar: 'Purpose', desc: 'Responsibilities, obligations, and what you feel called to do' },
-                    finance: { name: 'Finances', resultName: 'Finances', radar: 'Finances', desc: 'Financial stability, ease, and freedom' }
+                    health: { name: 'Health', resultName: 'Health', radar: 'Health', desc: 'Body, mind, rhythm × state, recovery, habits' },
+                    relationship: { name: 'Relationships', resultName: 'Relationships', radar: 'Relation\n-ships', desc: 'Family, partner, people around you × love & intimacy, trust, time, support', resultDesc: 'Family, friends, partnerships, and community' },
+                    ambition: { name: 'Ambitions', resultName: 'Ambitions', radar: 'Ambitions', desc: 'What you want, work & challenge, learning × passion, progress, self-realization' },
+                    purpose: { name: 'Responsibility', resultName: 'Responsibility', radar: 'Respon-\nsibility', desc: 'Family, work, and social responsibility: burden, acceptance, and sustainability' },
+                    finance: { name: 'Finances', resultName: 'Finances', radar: 'Finances', desc: 'Income, savings, spending × stability, security, freedom' }
                 },
                 overallTitles: [
                     [80, 'Your balance looks quite strong'],
@@ -1939,138 +1940,1122 @@
         };
 
         const QUESTION_BANK = {
-            ja: [
-                {id: 'health-1', category: '健康', question: '朝、目覚ましが鳴ったら', optionA: 'スッキリ起きられる', optionB: 'あと5分...が止まらない'},
-                {id: 'health-3', category: '健康', question: '体力的に', optionA: 'まだまだいける', optionB: 'すぐバテる'},
-                {id: 'health-4', category: '健康', question: '健康面、理想と比べると', optionA: 'かなり近い', optionB: '結構ギャップがある'},
-                {id: 'relationship-1', category: '人間関係', question: '家に帰る時', optionA: '楽しみ', optionB: 'ちょっと憂鬱'},
-                {id: 'relationship-2', category: '人間関係', question: '困った時、相談できる人', optionA: 'すぐ顔が浮かぶ', optionB: '思いつかない'},
-                {id: 'relationship-3', category: '人間関係', question: '人と会った後', optionA: '楽しい気分', optionB: 'どっと疲れる'},
-                {id: 'ambition-1', category: '野心', question: '今年の目標', optionA: '達成できそう', optionB: 'まだまだ'},
-                {id: 'ambition-2', category: '野心', question: '最近、達成感味わった？', optionA: 'つい最近', optionB: '思い出せない'},
-                {id: 'ambition-4', category: '野心', question: '将来を考えると', optionA: 'ワクワクする', optionB: '不安になる'},
-                {id: 'purpose-2', category: '使命', question: '自分の仕事', optionA: '誰かの役に立っている', optionB: '意味あるのか不明'},
-                {id: 'purpose-3', category: '使命', question: '人生の目的', optionA: '自分なりに明確', optionB: '見つかっていない'},
-                {id: 'purpose-4', category: '使命', question: '仕事と価値観', optionA: '合っている', optionB: 'ズレている'},
-                {id: 'finance-1', category: '財務', question: '給料日前', optionA: '余裕がある', optionB: 'カツカツ'},
-                {id: 'finance-2', category: '財務', question: 'お金の心配', optionA: 'していない', optionB: 'いつもしている'},
-                {id: 'finance-4', category: '財務', question: 'お金のストレス', optionA: 'ほぼない', optionB: 'かなりある'}
+            "ja": [
+                        {
+                                    "id": "matrix-1",
+                                    "category": "健康",
+                                    "domain": "健康",
+                                    "matrixCategory": "体",
+                                    "element": "状態",
+                                    "question": "最近の体の調子"
+                        },
+                        {
+                                    "id": "matrix-2",
+                                    "category": "健康",
+                                    "domain": "健康",
+                                    "matrixCategory": "心",
+                                    "element": "回復",
+                                    "question": "落ち込んだときの心の回復"
+                        },
+                        {
+                                    "id": "matrix-3",
+                                    "category": "健康",
+                                    "domain": "健康",
+                                    "matrixCategory": "生活リズム",
+                                    "element": "習慣",
+                                    "question": "生活リズムを守る習慣"
+                        },
+                        {
+                                    "id": "matrix-4",
+                                    "category": "人間関係",
+                                    "domain": "人間関係",
+                                    "matrixCategory": "家族",
+                                    "element": "love & intimacy（愛情・親密さ）",
+                                    "question": "家族との愛情・親密さ"
+                        },
+                        {
+                                    "id": "matrix-5",
+                                    "category": "人間関係",
+                                    "domain": "人間関係",
+                                    "matrixCategory": "パートナー",
+                                    "element": "time（時間の使い方）",
+                                    "question": "パートナーと過ごす時間"
+                        },
+                        {
+                                    "id": "matrix-6",
+                                    "category": "人間関係",
+                                    "domain": "人間関係",
+                                    "matrixCategory": "周りとの関わり",
+                                    "element": "support（支え合い）",
+                                    "question": "周りの人との支え合い"
+                        },
+                        {
+                                    "id": "matrix-7",
+                                    "category": "野心",
+                                    "domain": "目標",
+                                    "matrixCategory": "やりたいこと",
+                                    "element": "情熱",
+                                    "question": "やりたいことへの情熱"
+                        },
+                        {
+                                    "id": "matrix-8",
+                                    "category": "野心",
+                                    "domain": "目標",
+                                    "matrixCategory": "仕事・挑戦",
+                                    "element": "進捗",
+                                    "question": "仕事・挑戦の進捗"
+                        },
+                        {
+                                    "id": "matrix-9",
+                                    "category": "野心",
+                                    "domain": "目標",
+                                    "matrixCategory": "学び",
+                                    "element": "自己実現感",
+                                    "question": "学びによる自己実現感"
+                        },
+                        {
+                                    "id": "matrix-10",
+                                    "category": "使命",
+                                    "domain": "責務",
+                                    "matrixCategory": "家族への責務",
+                                    "element": "負担感",
+                                    "question": "家族への責務の負担感"
+                        },
+                        {
+                                    "id": "matrix-11",
+                                    "category": "使命",
+                                    "domain": "責務",
+                                    "matrixCategory": "仕事の責務",
+                                    "element": "納得感",
+                                    "question": "仕事の責務への納得感"
+                        },
+                        {
+                                    "id": "matrix-12",
+                                    "category": "使命",
+                                    "domain": "責務",
+                                    "matrixCategory": "社会への貢献",
+                                    "element": "持続可能性",
+                                    "question": "社会への貢献の持続可能性"
+                        },
+                        {
+                                    "id": "matrix-13",
+                                    "category": "財務",
+                                    "domain": "お金",
+                                    "matrixCategory": "収入",
+                                    "element": "安定",
+                                    "question": "収入の安定"
+                        },
+                        {
+                                    "id": "matrix-14",
+                                    "category": "財務",
+                                    "domain": "お金",
+                                    "matrixCategory": "貯蓄",
+                                    "element": "安心",
+                                    "question": "貯蓄への安心"
+                        },
+                        {
+                                    "id": "matrix-15",
+                                    "category": "財務",
+                                    "domain": "お金",
+                                    "matrixCategory": "支出",
+                                    "element": "自由",
+                                    "question": "支出の自由度"
+                        }
             ],
-            en: [
-                {id: 'health-1', category: '健康', question: 'Most mornings, I wake up feeling', optionA: 'Clear and ready', optionB: 'Heavy or still tired'},
-                {id: 'health-3', category: '健康', question: 'My energy through the day feels', optionA: 'Steady enough', optionB: 'Easily drained'},
-                {id: 'health-4', category: '健康', question: 'Compared with the health I want', optionA: 'I feel close', optionB: 'I feel a gap'},
-                {id: 'relationship-1', category: '人間関係', question: 'The people closest to me usually feel', optionA: 'Nourishing', optionB: 'Complicated'},
-                {id: 'relationship-2', category: '人間関係', question: 'When I need support', optionA: 'I know who to ask', optionB: 'I tend to handle it alone'},
-                {id: 'relationship-3', category: '人間関係', question: 'After spending time with people', optionA: 'I feel lighter', optionB: 'I feel drained'},
-                {id: 'ambition-1', category: '野心', question: 'My current goals feel', optionA: 'Active and reachable', optionB: 'Distant or vague'},
-                {id: 'ambition-2', category: '野心', question: 'A recent win or sense of progress feels', optionA: 'Easy to name', optionB: 'Hard to remember'},
-                {id: 'ambition-4', category: '野心', question: 'When I imagine my future', optionA: 'I feel curious or excited', optionB: 'I feel tense or unsure'},
-                {id: 'purpose-2', category: '使命', question: 'The work I do day to day feels', optionA: 'Useful to someone', optionB: 'Hard to connect to meaning'},
-                {id: 'purpose-3', category: '使命', question: 'My sense of direction in life feels', optionA: 'Clear in my own way', optionB: 'Still taking shape'},
-                {id: 'purpose-4', category: '使命', question: 'My daily choices and values feel', optionA: 'Mostly aligned', optionB: 'Somewhat out of sync'},
-                {id: 'finance-1', category: '財務', question: 'At the end of the month, money feels', optionA: 'Manageable', optionB: 'Tight'},
-                {id: 'finance-2', category: '財務', question: 'Money is something I think about', optionA: 'With relative calm', optionB: 'With frequent worry'},
-                {id: 'finance-4', category: '財務', question: 'My financial life currently feels', optionA: 'Mostly stable', optionB: 'Stressful'}
+            "en": [
+                        {
+                                    "id": "matrix-1",
+                                    "category": "健康",
+                                    "domain": "Health",
+                                    "matrixCategory": "Body",
+                                    "element": "State",
+                                    "question": "the state of your body"
+                        },
+                        {
+                                    "id": "matrix-2",
+                                    "category": "健康",
+                                    "domain": "Health",
+                                    "matrixCategory": "Mind",
+                                    "element": "Recovery",
+                                    "question": "recovery when you feel down"
+                        },
+                        {
+                                    "id": "matrix-3",
+                                    "category": "健康",
+                                    "domain": "Health",
+                                    "matrixCategory": "Daily Rhythm",
+                                    "element": "Habits",
+                                    "question": "habits that protect your rhythm"
+                        },
+                        {
+                                    "id": "matrix-4",
+                                    "category": "人間関係",
+                                    "domain": "Relationships",
+                                    "matrixCategory": "Family",
+                                    "element": "Love & Intimacy",
+                                    "question": "love and intimacy with family"
+                        },
+                        {
+                                    "id": "matrix-5",
+                                    "category": "人間関係",
+                                    "domain": "Relationships",
+                                    "matrixCategory": "Partner",
+                                    "element": "Time",
+                                    "question": "time with your partner"
+                        },
+                        {
+                                    "id": "matrix-6",
+                                    "category": "人間関係",
+                                    "domain": "Relationships",
+                                    "matrixCategory": "People Around You",
+                                    "element": "Support",
+                                    "question": "support with people around you"
+                        },
+                        {
+                                    "id": "matrix-7",
+                                    "category": "野心",
+                                    "domain": "Ambitions",
+                                    "matrixCategory": "What You Want",
+                                    "element": "Passion",
+                                    "question": "passion for what you want"
+                        },
+                        {
+                                    "id": "matrix-8",
+                                    "category": "野心",
+                                    "domain": "Ambitions",
+                                    "matrixCategory": "Work & Challenge",
+                                    "element": "Progress",
+                                    "question": "progress in work and challenge"
+                        },
+                        {
+                                    "id": "matrix-9",
+                                    "category": "野心",
+                                    "domain": "Ambitions",
+                                    "matrixCategory": "Learning",
+                                    "element": "Self-Realization",
+                                    "question": "self-realization through learning"
+                        },
+                        {
+                                    "id": "matrix-10",
+                                    "category": "使命",
+                                    "domain": "Responsibility",
+                                    "matrixCategory": "Family Responsibility",
+                                    "element": "Burden",
+                                    "question": "the burden of family responsibility"
+                        },
+                        {
+                                    "id": "matrix-11",
+                                    "category": "使命",
+                                    "domain": "Responsibility",
+                                    "matrixCategory": "Work Responsibility",
+                                    "element": "Acceptance",
+                                    "question": "acceptance of work responsibility"
+                        },
+                        {
+                                    "id": "matrix-12",
+                                    "category": "使命",
+                                    "domain": "Responsibility",
+                                    "matrixCategory": "Contribution to Society",
+                                    "element": "Sustainability",
+                                    "question": "sustainability of contributing to society"
+                        },
+                        {
+                                    "id": "matrix-13",
+                                    "category": "財務",
+                                    "domain": "Money",
+                                    "matrixCategory": "Income",
+                                    "element": "Stability",
+                                    "question": "stability of income"
+                        },
+                        {
+                                    "id": "matrix-14",
+                                    "category": "財務",
+                                    "domain": "Money",
+                                    "matrixCategory": "Savings",
+                                    "element": "Security",
+                                    "question": "security about savings"
+                        },
+                        {
+                                    "id": "matrix-15",
+                                    "category": "財務",
+                                    "domain": "Money",
+                                    "matrixCategory": "Spending",
+                                    "element": "Freedom",
+                                    "question": "freedom in spending"
+                        }
             ]
-        };
+};
 
         const PAID_QUESTION_BANK = {
-            ja: [
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'健康', subdomain:'体調・エネルギー', question:'最近の気分や体調は', optionA:'安定している', optionB:'波が大きい'},
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'健康', subdomain:'体調・エネルギー', question:'朝起きたとき', optionA:'ある程度エネルギーがある', optionB:'すでに疲れている'},
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'健康', subdomain:'体調・エネルギー', question:'今の生活は心身に', optionA:'合っている感じがする', optionB:'少し無理がある'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'健康', subdomain:'生活リズム・健康習慣', question:'生活リズムは', optionA:'自分に合っている', optionB:'崩れがち'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'健康', subdomain:'生活リズム・健康習慣', question:'健康のためにしていることは', optionA:'何かしらある', optionB:'ほとんどない'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'健康', subdomain:'生活リズム・健康習慣', question:'眠る時間や休む時間を', optionA:'大切にできている', optionB:'後回しにしがち'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'健康', subdomain:'回復・メンタル安定', question:'疲れたとき', optionA:'休むことができる', optionB:'つい無理してしまう'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'健康', subdomain:'回復・メンタル安定', question:'忙しい中でも', optionA:'自分を整える時間がある', optionB:'自分のことは後回し'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'健康', subdomain:'回復・メンタル安定', question:'ストレスを感じたとき', optionA:'自分なりの整え方がある', optionB:'そのまま溜まりがち'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'人間関係', subdomain:'安心できるつながり', question:'安心して話せる人は', optionA:'いる', optionB:'あまり思いつかない'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'人間関係', subdomain:'安心できるつながり', question:'人と会った後は', optionA:'あたたかい気持ちになる', optionB:'どっと疲れる'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'人間関係', subdomain:'安心できるつながり', question:'人との関係の中で', optionA:'自分らしくいられる', optionB:'気を遣いすぎる'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'人間関係', subdomain:'境界線・距離感', question:'大切な人との距離感は', optionA:'ちょうどいい', optionB:'近すぎる/遠すぎる'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'人間関係', subdomain:'境界線・距離感', question:'人との関係で', optionA:'無理せずいられる', optionB:'合わせすぎてしまう'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'人間関係', subdomain:'境界線・距離感', question:'人の期待に対して', optionA:'自分の気持ちも大切にできる', optionB:'応えなきゃと思いすぎる'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'人間関係', subdomain:'助けを求める力', question:'必要なとき', optionA:'誰かの助けを求められる', optionB:'自分で抱えがち'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'人間関係', subdomain:'助けを求める力', question:'しんどいことは', optionA:'誰かと分かち合える', optionB:'一人で処理する'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'人間関係', subdomain:'助けを求める力', question:'困ったとき相談できる場所は', optionA:'ある', optionB:'ほとんどない'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'目標', subdomain:'やりたいこと', question:'今やりたいことは', optionA:'少しずつ見えている', optionB:'かなりぼんやりしている'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'目標', subdomain:'やりたいこと', question:'今月大切にしたいことは', optionA:'ある程度わかっている', optionB:'よくわからない'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'目標', subdomain:'やりたいこと', question:'将来を考えると', optionA:'少し楽しみがある', optionB:'不安が先にくる'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'目標', subdomain:'目標への前進', question:'やりたいことに向けて', optionA:'小さく行動できている', optionB:'考えるだけで止まりがち'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'目標', subdomain:'目標への前進', question:'今月の自分は', optionA:'少し前に進んだ', optionB:'同じところを回っている'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'目標', subdomain:'目標への前進', question:'新しいことを', optionA:'何か試せている', optionB:'まだ試せていない'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'目標', subdomain:'夢・自己実現', question:'自分の成長につながる時間は', optionA:'取れている', optionB:'後回しになっている'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'目標', subdomain:'夢・自己実現', question:'人と比べることは', optionA:'あまり引っ張られない', optionB:'つい比べてしまう'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'目標', subdomain:'夢・自己実現', question:'今の努力は未来に', optionA:'つながっている感じがある', optionB:'つながりが見えにくい'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'使命', subdomain:'義務・責任', question:'今担っている役割は', optionA:'理解できている', optionB:'散らかっている感じがする'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'使命', subdomain:'義務・責任', question:'家族や仕事への責任に', optionA:'自分なりの納得感がある', optionB:'背負わされている感じがある'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'使命', subdomain:'義務・責任', question:'やるべきことを', optionA:'自分で選んでいる感覚がある', optionB:'追われている感じが強い'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'使命', subdomain:'自分の意思', question:'今の生活や仕事は価値観と', optionA:'大きくズレていない', optionB:'ズレを感じる'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'使命', subdomain:'自分の意思', question:'迷ったとき', optionA:'自分なりの判断軸がある', optionB:'人の期待に流されがち'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'使命', subdomain:'自分の意思', question:'自分の本音は', optionA:'見失わずにいられる', optionB:'後回しになりがち'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'使命', subdomain:'世の中への貢献', question:'今やっていることに', optionA:'意味を感じる瞬間がある', optionB:'何のためかわからなくなる'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'使命', subdomain:'世の中への貢献', question:'自分の役割は', optionA:'誰かの役に立っている感じがある', optionB:'役に立っている実感が薄い'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'使命', subdomain:'世の中への貢献', question:'責任や役割との向き合い方は', optionA:'健やかに向き合えている', optionB:'重たく感じる'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'お金', subdomain:'安定（現在の入りと出）', question:'今のお金の状態は', optionA:'ある程度把握できている', optionB:'あまり見えていない'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'お金', subdomain:'安定（現在の入りと出）', question:'収入・支出・貯蓄のバランスは', optionA:'見直せている', optionB:'見ないままになりがち'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'お金', subdomain:'安定（現在の入りと出）', question:'お金のことを', optionA:'避けずに見られる', optionB:'なるべく見たくない'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'お金', subdomain:'安心感（将来への備え）', question:'将来のお金を考えると', optionA:'最低限の安心感がある', optionB:'けっこう不安になる'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'お金', subdomain:'安心感（将来への備え）', question:'日々のお金の使い方に', optionA:'大きな不安は少ない', optionB:'不安が出やすい'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'お金', subdomain:'安心感（将来への備え）', question:'お金の不安は日常の判断を', optionA:'支配しすぎていない', optionB:'かなり左右している'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'お金', subdomain:'自由（使い方とメンタリティ）', question:'必要な学びや体験にお金を使うことを', optionA:'許可できる', optionB:'罪悪感が出やすい'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'お金', subdomain:'自由（使い方とメンタリティ）', question:'お金だけでなく価値観に合う選択も', optionA:'考えられている', optionB:'お金だけで決めがち'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'お金', subdomain:'自由（使い方とメンタリティ）', question:'今月のお金との関係は', optionA:'少し安心感がある', optionB:'振り回されている感じがある'}
+            "ja": [
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "状態",
+                                    "domain": "健康",
+                                    "category": "体",
+                                    "element": "状態",
+                                    "question": "最近の体の調子"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "回復",
+                                    "domain": "健康",
+                                    "category": "体",
+                                    "element": "回復",
+                                    "question": "疲れた体の回復"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "習慣",
+                                    "domain": "健康",
+                                    "category": "体",
+                                    "element": "習慣",
+                                    "question": "体を整える習慣"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "状態",
+                                    "domain": "健康",
+                                    "category": "心",
+                                    "element": "状態",
+                                    "question": "最近の気分の状態"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "回復",
+                                    "domain": "健康",
+                                    "category": "心",
+                                    "element": "回復",
+                                    "question": "落ち込んだときの心の回復"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "習慣",
+                                    "domain": "健康",
+                                    "category": "心",
+                                    "element": "習慣",
+                                    "question": "心を整える小さな習慣"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "状態",
+                                    "domain": "健康",
+                                    "category": "生活リズム",
+                                    "element": "状態",
+                                    "question": "睡眠・起床など生活リズムの状態"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "回復",
+                                    "domain": "健康",
+                                    "category": "生活リズム",
+                                    "element": "回復",
+                                    "question": "崩れた生活リズムの立て直し"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "習慣",
+                                    "domain": "健康",
+                                    "category": "生活リズム",
+                                    "element": "習慣",
+                                    "question": "生活リズムを守る習慣"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "人間関係",
+                                    "category": "家族",
+                                    "element": "love & intimacy（愛情・親密さ）",
+                                    "question": "家族との愛情・親密さ"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "人間関係",
+                                    "category": "家族",
+                                    "element": "trust（信頼）",
+                                    "question": "家族との信頼"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "人間関係",
+                                    "category": "家族",
+                                    "element": "time（時間の使い方）",
+                                    "question": "家族と過ごす時間"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "人間関係",
+                                    "category": "家族",
+                                    "element": "support（支え合い）",
+                                    "question": "家族との支え合い"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "人間関係",
+                                    "category": "パートナー",
+                                    "element": "love & intimacy（愛情・親密さ）",
+                                    "question": "パートナーとの愛情・親密さ"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "人間関係",
+                                    "category": "パートナー",
+                                    "element": "trust（信頼）",
+                                    "question": "パートナーとの信頼"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "人間関係",
+                                    "category": "パートナー",
+                                    "element": "time（時間の使い方）",
+                                    "question": "パートナーと過ごす時間"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "人間関係",
+                                    "category": "パートナー",
+                                    "element": "support（支え合い）",
+                                    "question": "パートナーとの支え合い"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "人間関係",
+                                    "category": "周りとの関わり",
+                                    "element": "love & intimacy（愛情・親密さ）",
+                                    "question": "周りの人との愛情・親密さ"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "人間関係",
+                                    "category": "周りとの関わり",
+                                    "element": "trust（信頼）",
+                                    "question": "周りの人との信頼"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "人間関係",
+                                    "category": "周りとの関わり",
+                                    "element": "time（時間の使い方）",
+                                    "question": "周りの人と過ごす時間"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "人間関係",
+                                    "category": "周りとの関わり",
+                                    "element": "support（支え合い）",
+                                    "question": "周りの人との支え合い"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "情熱",
+                                    "domain": "目標",
+                                    "category": "やりたいこと",
+                                    "element": "情熱",
+                                    "question": "やりたいことへの情熱"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "進捗",
+                                    "domain": "目標",
+                                    "category": "やりたいこと",
+                                    "element": "進捗",
+                                    "question": "やりたいことの進捗"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "自己実現感",
+                                    "domain": "目標",
+                                    "category": "やりたいこと",
+                                    "element": "自己実現感",
+                                    "question": "やりたいことによる自己実現感"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "情熱",
+                                    "domain": "目標",
+                                    "category": "仕事・挑戦",
+                                    "element": "情熱",
+                                    "question": "仕事・挑戦への情熱"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "進捗",
+                                    "domain": "目標",
+                                    "category": "仕事・挑戦",
+                                    "element": "進捗",
+                                    "question": "仕事・挑戦の進捗"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "自己実現感",
+                                    "domain": "目標",
+                                    "category": "仕事・挑戦",
+                                    "element": "自己実現感",
+                                    "question": "仕事・挑戦による自己実現感"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "情熱",
+                                    "domain": "目標",
+                                    "category": "学び",
+                                    "element": "情熱",
+                                    "question": "学びへの情熱"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "進捗",
+                                    "domain": "目標",
+                                    "category": "学び",
+                                    "element": "進捗",
+                                    "question": "学びの進捗"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "自己実現感",
+                                    "domain": "目標",
+                                    "category": "学び",
+                                    "element": "自己実現感",
+                                    "question": "学びによる自己実現感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "負担感",
+                                    "domain": "責務",
+                                    "category": "家族への責務",
+                                    "element": "負担感",
+                                    "question": "家族への責務の負担感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "納得感",
+                                    "domain": "責務",
+                                    "category": "家族への責務",
+                                    "element": "納得感",
+                                    "question": "家族への責務への納得感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "持続可能性",
+                                    "domain": "責務",
+                                    "category": "家族への責務",
+                                    "element": "持続可能性",
+                                    "question": "家族への責務の持続可能性"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "負担感",
+                                    "domain": "責務",
+                                    "category": "仕事の責務",
+                                    "element": "負担感",
+                                    "question": "仕事の責務の負担感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "納得感",
+                                    "domain": "責務",
+                                    "category": "仕事の責務",
+                                    "element": "納得感",
+                                    "question": "仕事の責務への納得感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "持続可能性",
+                                    "domain": "責務",
+                                    "category": "仕事の責務",
+                                    "element": "持続可能性",
+                                    "question": "仕事の責務の持続可能性"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "負担感",
+                                    "domain": "責務",
+                                    "category": "社会への貢献",
+                                    "element": "負担感",
+                                    "question": "社会への貢献の負担感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "納得感",
+                                    "domain": "責務",
+                                    "category": "社会への貢献",
+                                    "element": "納得感",
+                                    "question": "社会への貢献への納得感"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "持続可能性",
+                                    "domain": "責務",
+                                    "category": "社会への貢献",
+                                    "element": "持続可能性",
+                                    "question": "社会への貢献の持続可能性"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "安定",
+                                    "domain": "お金",
+                                    "category": "収入",
+                                    "element": "安定",
+                                    "question": "収入の安定"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "安心",
+                                    "domain": "お金",
+                                    "category": "収入",
+                                    "element": "安心",
+                                    "question": "収入への安心"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "自由",
+                                    "domain": "お金",
+                                    "category": "収入",
+                                    "element": "自由",
+                                    "question": "収入の自由度"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "安定",
+                                    "domain": "お金",
+                                    "category": "貯蓄",
+                                    "element": "安定",
+                                    "question": "貯蓄の安定"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "安心",
+                                    "domain": "お金",
+                                    "category": "貯蓄",
+                                    "element": "安心",
+                                    "question": "貯蓄への安心"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "自由",
+                                    "domain": "お金",
+                                    "category": "貯蓄",
+                                    "element": "自由",
+                                    "question": "貯蓄の自由度"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "安定",
+                                    "domain": "お金",
+                                    "category": "支出",
+                                    "element": "安定",
+                                    "question": "支出の安定"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "安心",
+                                    "domain": "お金",
+                                    "category": "支出",
+                                    "element": "安心",
+                                    "question": "支出への安心"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "自由",
+                                    "domain": "お金",
+                                    "category": "支出",
+                                    "element": "自由",
+                                    "question": "支出の自由度"
+                        }
             ],
-            en: [
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'Health', subdomain:'Energy and Physical State', question:'Lately, my mood and physical condition feel', optionA:'Steady enough', optionB:'Very up and down'},
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'Health', subdomain:'Energy and Physical State', question:'When I wake up in the morning', optionA:'I have some energy', optionB:'I already feel tired'},
-                {domainKey:'健康', subdomainKey:'体調・エネルギー', domain:'Health', subdomain:'Energy and Physical State', question:'My current lifestyle feels', optionA:'Supportive for my body and mind', optionB:'A little too much for me'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'Health', subdomain:'Rhythm and Health Habits', question:'My daily rhythm feels', optionA:'Suited to me', optionB:'Often disrupted'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'Health', subdomain:'Rhythm and Health Habits', question:'For my health, I', optionA:'Do something regularly', optionB:'Do very little right now'},
-                {domainKey:'健康', subdomainKey:'生活リズム・健康習慣', domain:'Health', subdomain:'Rhythm and Health Habits', question:'Sleep and rest time are things I', optionA:'Can value and protect', optionB:'Often push aside'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'Health', subdomain:'Recovery and Emotional Steadiness', question:'When I am tired', optionA:'I can rest', optionB:'I push through'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'Health', subdomain:'Recovery and Emotional Steadiness', question:'Even when I am busy', optionA:'I have time to reset', optionB:'I put myself last'},
-                {domainKey:'健康', subdomainKey:'回復・メンタル安定', domain:'Health', subdomain:'Recovery and Emotional Steadiness', question:'When I feel stressed', optionA:'I have a way to regulate', optionB:'It tends to build up'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'Relationships', subdomain:'Supportive Connection', question:'Someone I can talk to safely', optionA:'Comes to mind', optionB:'Is hard to think of'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'Relationships', subdomain:'Supportive Connection', question:'After spending time with people', optionA:'I often feel warm or supported', optionB:'I often feel drained'},
-                {domainKey:'人間関係', subdomainKey:'安心できるつながり', domain:'Relationships', subdomain:'Supportive Connection', question:'In my relationships, I can', optionA:'Be myself', optionB:'Over-adjust myself'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'Relationships', subdomain:'Boundaries and Distance', question:'My distance with important people feels', optionA:'About right', optionB:'Too close or too far'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'Relationships', subdomain:'Boundaries and Distance', question:'In relationships, I can', optionA:'Be there without forcing myself', optionB:'Over-adapt to others'},
-                {domainKey:'人間関係', subdomainKey:'境界線・距離感', domain:'Relationships', subdomain:'Boundaries and Distance', question:'With other people’s expectations', optionA:'I can still honor my feelings', optionB:'I feel I must meet them'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'Relationships', subdomain:'Asking for Help', question:'When I need help', optionA:'I can ask someone', optionB:'I tend to carry it alone'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'Relationships', subdomain:'Asking for Help', question:'When something feels hard', optionA:'I can share it with someone', optionB:'I process it by myself'},
-                {domainKey:'人間関係', subdomainKey:'助けを求める力', domain:'Relationships', subdomain:'Asking for Help', question:'A person or place I can turn to', optionA:'Exists for me', optionB:'Is hard to find'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'Ambition', subdomain:'Clarity of What You Want', question:'What I want to do now feels', optionA:'A little clearer', optionB:'Quite vague'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'Ambition', subdomain:'Clarity of What You Want', question:'What matters to me this month', optionA:'Is somewhat clear', optionB:'Feels unclear'},
-                {domainKey:'野心', subdomainKey:'やりたいこと', domain:'Ambition', subdomain:'Clarity of What You Want', question:'When I think about the future', optionA:'I feel some curiosity', optionB:'Anxiety comes first'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'Ambition', subdomain:'Action and Progress', question:'Toward what I want', optionA:'I am taking small actions', optionB:'I often stop at thinking'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'Ambition', subdomain:'Action and Progress', question:'This month, I feel I', optionA:'Moved forward a little', optionB:'Stayed in the same place'},
-                {domainKey:'野心', subdomainKey:'目標への前進', domain:'Ambition', subdomain:'Action and Progress', question:'Something new is something I', optionA:'Have tried in some way', optionB:'Have not really tried yet'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'Ambition', subdomain:'Growth and Self-realization', question:'Time for my growth is something I', optionA:'Can make room for', optionB:'Keep postponing'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'Ambition', subdomain:'Growth and Self-realization', question:'Comparing myself with others', optionA:'Does not pull me too much', optionB:'Often pulls me in'},
-                {domainKey:'野心', subdomainKey:'夢・自己実現', domain:'Ambition', subdomain:'Growth and Self-realization', question:'My current effort feels', optionA:'Connected to my future', optionB:'Disconnected from where I want to go'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'Purpose', subdomain:'Roles and Responsibilities', question:'The roles I am holding now feel', optionA:'Clear enough', optionB:'Scattered or unclear'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'Purpose', subdomain:'Roles and Responsibilities', question:'My responsibilities to family or work feel', optionA:'Somewhat accepted by me', optionB:'Like something placed on me'},
-                {domainKey:'使命', subdomainKey:'義務・責任', domain:'Purpose', subdomain:'Roles and Responsibilities', question:'What I need to do feels', optionA:'Somewhat chosen by me', optionB:'Like I am only being chased'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'Purpose', subdomain:'Alignment with Values', question:'My life and work feel', optionA:'Not too far from my values', optionB:'Out of sync with my values'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'Purpose', subdomain:'Alignment with Values', question:'When I feel unsure', optionA:'I have my own inner standard', optionB:'I get pulled by others’ expectations'},
-                {domainKey:'使命', subdomainKey:'自分の意思', domain:'Purpose', subdomain:'Alignment with Values', question:'My honest feelings are something I', optionA:'Can keep in sight', optionB:'Often put aside'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'Purpose', subdomain:'Contribution and Meaning', question:'In what I do now', optionA:'There are moments of meaning', optionB:'I sometimes wonder what it is for'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'Purpose', subdomain:'Contribution and Meaning', question:'My role feels', optionA:'Useful to someone or something', optionB:'Hard to connect to contribution'},
-                {domainKey:'使命', subdomainKey:'世の中への貢献', domain:'Purpose', subdomain:'Contribution and Meaning', question:'My relationship with responsibilities feels', optionA:'Relatively healthy', optionB:'Heavy'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'Finances', subdomain:'Clarity and Management', question:'My current money situation is something I', optionA:'Understand somewhat', optionB:'Do not really see clearly'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'Finances', subdomain:'Clarity and Management', question:'Income, spending, and savings are things I', optionA:'Review at least somewhat', optionB:'Tend to avoid reviewing'},
-                {domainKey:'財務', subdomainKey:'安定（現在の入りと出）', domain:'Finances', subdomain:'Clarity and Management', question:'Money is something I can', optionA:'Look at without avoiding', optionB:'Prefer not to look at'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'Finances', subdomain:'Ease and Stability', question:'When I think about future money', optionA:'I have basic security', optionB:'I feel quite anxious'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'Finances', subdomain:'Ease and Stability', question:'My daily spending feels', optionA:'Not too anxiety-provoking', optionB:'Often stressful'},
-                {domainKey:'財務', subdomainKey:'安心感（将来への備え）', domain:'Finances', subdomain:'Ease and Stability', question:'Money anxiety', optionA:'Does not dominate my choices', optionB:'Strongly affects my choices'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'Finances', subdomain:'Freedom of Choice', question:'Spending on learning or experiences I need', optionA:'Feels allowed', optionB:'Often brings guilt'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'Finances', subdomain:'Freedom of Choice', question:'Choices aligned with my values are something I', optionA:'Can consider alongside money', optionB:'Often lose because of money'},
-                {domainKey:'財務', subdomainKey:'自由（使い方とメンタリティ）', domain:'Finances', subdomain:'Freedom of Choice', question:'My relationship with money this month feels', optionA:'Somewhat calm', optionB:'Like it is controlling me'}
+            "en": [
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "状態",
+                                    "domain": "Health",
+                                    "category": "Body",
+                                    "element": "State",
+                                    "question": "the state of your body"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "回復",
+                                    "domain": "Health",
+                                    "category": "Body",
+                                    "element": "Recovery",
+                                    "question": "recovery of your tired body"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "体",
+                                    "elementKey": "習慣",
+                                    "domain": "Health",
+                                    "category": "Body",
+                                    "element": "Habits",
+                                    "question": "habits that care for your body"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "状態",
+                                    "domain": "Health",
+                                    "category": "Mind",
+                                    "element": "State",
+                                    "question": "the state of your mind"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "回復",
+                                    "domain": "Health",
+                                    "category": "Mind",
+                                    "element": "Recovery",
+                                    "question": "recovery when you feel down"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "心",
+                                    "elementKey": "習慣",
+                                    "domain": "Health",
+                                    "category": "Mind",
+                                    "element": "Habits",
+                                    "question": "small habits that steady your mind"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "状態",
+                                    "domain": "Health",
+                                    "category": "Daily Rhythm",
+                                    "element": "State",
+                                    "question": "your sleep and waking rhythm"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "回復",
+                                    "domain": "Health",
+                                    "category": "Daily Rhythm",
+                                    "element": "Recovery",
+                                    "question": "getting your rhythm back when it slips"
+                        },
+                        {
+                                    "domainKey": "健康",
+                                    "categoryKey": "生活リズム",
+                                    "elementKey": "習慣",
+                                    "domain": "Health",
+                                    "category": "Daily Rhythm",
+                                    "element": "Habits",
+                                    "question": "habits that protect your rhythm"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "Relationships",
+                                    "category": "Family",
+                                    "element": "Love & Intimacy",
+                                    "question": "love and intimacy with family"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "Relationships",
+                                    "category": "Family",
+                                    "element": "Trust",
+                                    "question": "trust with family"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "Relationships",
+                                    "category": "Family",
+                                    "element": "Time",
+                                    "question": "time with family"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "家族",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "Relationships",
+                                    "category": "Family",
+                                    "element": "Support",
+                                    "question": "support with family"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "Relationships",
+                                    "category": "Partner",
+                                    "element": "Love & Intimacy",
+                                    "question": "love and intimacy with your partner"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "Relationships",
+                                    "category": "Partner",
+                                    "element": "Trust",
+                                    "question": "trust with your partner"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "Relationships",
+                                    "category": "Partner",
+                                    "element": "Time",
+                                    "question": "time with your partner"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "パートナー",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "Relationships",
+                                    "category": "Partner",
+                                    "element": "Support",
+                                    "question": "support with your partner"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "love & intimacy（愛情・親密さ）",
+                                    "domain": "Relationships",
+                                    "category": "People Around You",
+                                    "element": "Love & Intimacy",
+                                    "question": "love and intimacy with people around you"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "trust（信頼）",
+                                    "domain": "Relationships",
+                                    "category": "People Around You",
+                                    "element": "Trust",
+                                    "question": "trust with people around you"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "time（時間の使い方）",
+                                    "domain": "Relationships",
+                                    "category": "People Around You",
+                                    "element": "Time",
+                                    "question": "time with people around you"
+                        },
+                        {
+                                    "domainKey": "人間関係",
+                                    "categoryKey": "周りとの関わり",
+                                    "elementKey": "support（支え合い）",
+                                    "domain": "Relationships",
+                                    "category": "People Around You",
+                                    "element": "Support",
+                                    "question": "support with people around you"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "情熱",
+                                    "domain": "Ambitions",
+                                    "category": "What You Want",
+                                    "element": "Passion",
+                                    "question": "passion for what you want"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "進捗",
+                                    "domain": "Ambitions",
+                                    "category": "What You Want",
+                                    "element": "Progress",
+                                    "question": "progress in what you want"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "やりたいこと",
+                                    "elementKey": "自己実現感",
+                                    "domain": "Ambitions",
+                                    "category": "What You Want",
+                                    "element": "Self-Realization",
+                                    "question": "self-realization through what you want"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "情熱",
+                                    "domain": "Ambitions",
+                                    "category": "Work & Challenge",
+                                    "element": "Passion",
+                                    "question": "passion for work and challenge"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "進捗",
+                                    "domain": "Ambitions",
+                                    "category": "Work & Challenge",
+                                    "element": "Progress",
+                                    "question": "progress in work and challenge"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "仕事・挑戦",
+                                    "elementKey": "自己実現感",
+                                    "domain": "Ambitions",
+                                    "category": "Work & Challenge",
+                                    "element": "Self-Realization",
+                                    "question": "self-realization through work and challenge"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "情熱",
+                                    "domain": "Ambitions",
+                                    "category": "Learning",
+                                    "element": "Passion",
+                                    "question": "passion for learning"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "進捗",
+                                    "domain": "Ambitions",
+                                    "category": "Learning",
+                                    "element": "Progress",
+                                    "question": "progress in learning"
+                        },
+                        {
+                                    "domainKey": "野心",
+                                    "categoryKey": "学び",
+                                    "elementKey": "自己実現感",
+                                    "domain": "Ambitions",
+                                    "category": "Learning",
+                                    "element": "Self-Realization",
+                                    "question": "self-realization through learning"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "負担感",
+                                    "domain": "Responsibility",
+                                    "category": "Family Responsibility",
+                                    "element": "Burden",
+                                    "question": "the burden of family responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "納得感",
+                                    "domain": "Responsibility",
+                                    "category": "Family Responsibility",
+                                    "element": "Acceptance",
+                                    "question": "acceptance of family responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "家族への責務",
+                                    "elementKey": "持続可能性",
+                                    "domain": "Responsibility",
+                                    "category": "Family Responsibility",
+                                    "element": "Sustainability",
+                                    "question": "sustainability of family responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "負担感",
+                                    "domain": "Responsibility",
+                                    "category": "Work Responsibility",
+                                    "element": "Burden",
+                                    "question": "the burden of work responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "納得感",
+                                    "domain": "Responsibility",
+                                    "category": "Work Responsibility",
+                                    "element": "Acceptance",
+                                    "question": "acceptance of work responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "仕事の責務",
+                                    "elementKey": "持続可能性",
+                                    "domain": "Responsibility",
+                                    "category": "Work Responsibility",
+                                    "element": "Sustainability",
+                                    "question": "sustainability of work responsibility"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "負担感",
+                                    "domain": "Responsibility",
+                                    "category": "Contribution to Society",
+                                    "element": "Burden",
+                                    "question": "the burden of contributing to society"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "納得感",
+                                    "domain": "Responsibility",
+                                    "category": "Contribution to Society",
+                                    "element": "Acceptance",
+                                    "question": "acceptance of contributing to society"
+                        },
+                        {
+                                    "domainKey": "使命",
+                                    "categoryKey": "社会への貢献",
+                                    "elementKey": "持続可能性",
+                                    "domain": "Responsibility",
+                                    "category": "Contribution to Society",
+                                    "element": "Sustainability",
+                                    "question": "sustainability of contributing to society"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "安定",
+                                    "domain": "Money",
+                                    "category": "Income",
+                                    "element": "Stability",
+                                    "question": "stability of income"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "安心",
+                                    "domain": "Money",
+                                    "category": "Income",
+                                    "element": "Security",
+                                    "question": "security about income"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "収入",
+                                    "elementKey": "自由",
+                                    "domain": "Money",
+                                    "category": "Income",
+                                    "element": "Freedom",
+                                    "question": "freedom in income"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "安定",
+                                    "domain": "Money",
+                                    "category": "Savings",
+                                    "element": "Stability",
+                                    "question": "stability of savings"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "安心",
+                                    "domain": "Money",
+                                    "category": "Savings",
+                                    "element": "Security",
+                                    "question": "security about savings"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "貯蓄",
+                                    "elementKey": "自由",
+                                    "domain": "Money",
+                                    "category": "Savings",
+                                    "element": "Freedom",
+                                    "question": "freedom in savings"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "安定",
+                                    "domain": "Money",
+                                    "category": "Spending",
+                                    "element": "Stability",
+                                    "question": "stability of spending"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "安心",
+                                    "domain": "Money",
+                                    "category": "Spending",
+                                    "element": "Security",
+                                    "question": "security about spending"
+                        },
+                        {
+                                    "domainKey": "財務",
+                                    "categoryKey": "支出",
+                                    "elementKey": "自由",
+                                    "domain": "Money",
+                                    "category": "Spending",
+                                    "element": "Freedom",
+                                    "question": "freedom in spending"
+                        }
             ]
-        };
+};
 
         function shuffleArray(array) {
             const newArray = [...array];
@@ -2240,6 +3225,40 @@
             return PAID_QUESTION_BANK[currentLanguage] || PAID_QUESTION_BANK.ja;
         }
 
+
+        function pairSliderHtml(kind, current) {
+            const ja = currentLanguage === 'ja';
+            const labels = kind === 'importance'
+                ? (ja ? ['とても大事','大事','どちらともいえない','あまり大事ではない','大事ではない'] : ['Very important','Important','Neutral','Not very important','Not important'])
+                : (ja ? ['満たされている','やや満たされている','どちらともいえない','あまり満たされていない','満たされていない'] : ['Fulfilled','Somewhat fulfilled','Neutral','Not very fulfilled','Not fulfilled']);
+            return `<div class="pair-block"><p class="pair-label">${kind === 'importance' ? (ja ? '1. これは、あなたにとってどれだけ大事ですか？' : '1. How important is this to you?') : (ja ? '2. 今、それはどれだけ満たされていますか？' : '2. How fulfilled is it right now?')}</p>
+            <div class="slider-container"><div class="slider-label">${labels[0]} ← → ${labels[4]}</div><div class="slider-wrapper"><div class="slider-end-label label-a">A</div><div class="slider">${[5,4,3,2,1].map(v => `<div class="slider-option ${current === v ? 'selected' : ''}" role="button" aria-label="${labels[5-v]}" onclick="selectPairOption('${kind}', ${v})"></div>`).join('')}</div><div class="slider-end-label label-b">B</div></div></div></div>`;
+        }
+        function currentPairAnswer() {
+            return assessmentMode === 'paid' ? (paidAnswers[currentQuestionIndex] || {}) : (answers[currentQuestionIndex] || {});
+        }
+        function selectPairOption(kind, score) {
+            if (assessmentMode === 'paid') {
+                const question = getPaidQuestions()[currentQuestionIndex];
+                const prev = paidAnswers[currentQuestionIndex] || {};
+                const next = {...prev, domainKey: question.domainKey, categoryKey: question.categoryKey, elementKey: question.elementKey, [kind]: score};
+                next.score = next.fulfillment || prev.score || 0;
+                paidAnswers[currentQuestionIndex] = next;
+                showPaidQuestion();
+            } else {
+                const question = getQuestionById(shuffledQuestionIds[currentQuestionIndex]);
+                const prev = answers[currentQuestionIndex] || {};
+                const next = {...prev, category: question.category, domain: question.domain, matrixCategory: question.matrixCategory, element: question.element, [kind]: score};
+                next.score = next.fulfillment || prev.score || 0;
+                answers[currentQuestionIndex] = next;
+                showQuestion();
+            }
+        }
+        function gapOf(answer) {
+            if (!answer || !answer.importance || !answer.fulfillment) return 0;
+            return Math.round(((answer.importance - 1) / 4) * (100 - answer.fulfillment / 5 * 100));
+        }
+
         function showQuestion() {
             if (assessmentMode === 'paid') {
                 showPaidQuestion();
@@ -2252,56 +3271,13 @@
             document.getElementById('questionNumber').textContent = `Q${currentQuestionIndex + 1}`;
             document.getElementById('questionText').textContent = question.question;
             
-            const choicesHtml = `
-                <div class="choice-container">
-                    <div class="choice-cards">
-                        <div class="choice-item choice-a">
-                            <div class="choice-label">A</div>
-                            <div class="choice-text">${question.optionA}</div>
-                        </div>
-                        <div class="choice-item choice-b">
-                            <div class="choice-label">B</div>
-                            <div class="choice-text">${question.optionB}</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            const sliderHtml = `
-                <div class="slider-container">
-                    <div class="slider-label">${copy.sliderLabel}</div>
-                    <div class="slider-wrapper">
-                        <div class="slider-end-label label-a">A</div>
-                        <div class="slider">
-                            <div class="slider-option" onclick="selectOption(5)"></div>
-                            <div class="slider-option" onclick="selectOption(4)"></div>
-                            <div class="slider-option" onclick="selectOption(3)"></div>
-                            <div class="slider-option" onclick="selectOption(2)"></div>
-                            <div class="slider-option" onclick="selectOption(1)"></div>
-                        </div>
-                        <div class="slider-end-label label-b">B</div>
-                    </div>
-                </div>
-            `;
-
-            const existingChoices = document.querySelector('.choice-container');
-            if (existingChoices) {
-                existingChoices.remove();
-            }
-            const existingSlider = document.querySelector('.slider-container');
-            if (existingSlider) {
-                existingSlider.remove();
-            }
-
-            document.getElementById('questionText').insertAdjacentHTML('afterend', choicesHtml);
-            const container = document.querySelector('.choice-container');
-            container.insertAdjacentHTML('afterend', sliderHtml);
-
+            removeQuestionControls();
+            const cur = answers[currentQuestionIndex] || {};
+            document.getElementById('questionText').insertAdjacentHTML('afterend', `<div class="choice-container"><p class="slider-label">${question.domain}｜${question.matrixCategory} × ${question.element}</p>${pairSliderHtml('importance', cur.importance)}${pairSliderHtml('fulfillment', cur.fulfillment)}</div>`);
             const progress = ((currentQuestionIndex) / shuffledQuestionIds.length) * 100;
             document.getElementById('progressFill').style.width = progress + '%';
             document.getElementById('progressText').textContent = copy.progress(currentQuestionIndex + 1, shuffledQuestionIds.length);
-
-            document.getElementById('nextButton').disabled = true;
+            document.getElementById('nextButton').disabled = !(cur.importance && cur.fulfillment);
         }
 
         function removeQuestionControls() {
@@ -2313,53 +3289,15 @@
         function showPaidQuestion() {
             const questions = getPaidQuestions();
             const question = questions[currentQuestionIndex];
-
             document.getElementById('questionNumber').textContent = `Q${currentQuestionIndex + 1}`;
             document.getElementById('questionText').textContent = question.question;
             removeQuestionControls();
-
-            document.getElementById('questionText').insertAdjacentHTML('afterend', `
-                <div class="choice-container">
-                    <div class="choice-cards">
-                        <div class="choice-item choice-a">
-                            <div class="choice-label">A</div>
-                            <div class="choice-text">${question.optionA}</div>
-                        </div>
-                        <div class="choice-item choice-b">
-                            <div class="choice-label">B</div>
-                            <div class="choice-text">${question.optionB}</div>
-                        </div>
-                    </div>
-                </div>
-            `);
-            const sliderHtml = `
-                <div class="slider-container">
-                    <div class="slider-label">${t().sliderLabel}</div>
-                    <div class="slider-wrapper">
-                        <div class="slider-end-label label-a">A</div>
-                        <div class="slider">
-                            <div class="slider-option" onclick="selectPaidOption(5)"></div>
-                            <div class="slider-option" onclick="selectPaidOption(4)"></div>
-                            <div class="slider-option" onclick="selectPaidOption(3)"></div>
-                            <div class="slider-option" onclick="selectPaidOption(2)"></div>
-                            <div class="slider-option" onclick="selectPaidOption(1)"></div>
-                        </div>
-                        <div class="slider-end-label label-b">B</div>
-                    </div>
-                </div>
-            `;
-            document.querySelector('.choice-container').insertAdjacentHTML('afterend', sliderHtml);
-
-            const savedAnswer = paidAnswers[currentQuestionIndex];
-            if (savedAnswer) {
-                const selectedIndex = 5 - savedAnswer.score;
-                document.querySelectorAll('.slider-option')[selectedIndex].classList.add('selected');
-            }
-
+            const cur = paidAnswers[currentQuestionIndex] || {};
+            document.getElementById('questionText').insertAdjacentHTML('afterend', `<div class="choice-container"><p class="slider-label">${question.domain}｜${question.category} × ${question.element}</p>${pairSliderHtml('importance', cur.importance)}${pairSliderHtml('fulfillment', cur.fulfillment)}</div>`);
             const progress = (currentQuestionIndex / questions.length) * 100;
             document.getElementById('progressFill').style.width = progress + '%';
             document.getElementById('progressText').textContent = t().progress(currentQuestionIndex + 1, questions.length);
-            document.getElementById('nextButton').disabled = !savedAnswer;
+            document.getElementById('nextButton').disabled = !(cur.importance && cur.fulfillment);
         }
 
         function selectOption(score) {
@@ -2386,7 +3324,7 @@
             const question = getPaidQuestions()[currentQuestionIndex];
             paidAnswers[currentQuestionIndex] = {
                 domainKey: question.domainKey,
-                subdomainKey: question.subdomainKey,
+                categoryKey: question.categoryKey, elementKey: question.elementKey,
                 score
             };
             document.getElementById('nextButton').disabled = false;
@@ -2682,6 +3620,12 @@
                         <div class="result-description">
                             ${getDescription(percentage)}
                         </div>
+                        <div class="subscore-section">
+                            <h3>${currentLanguage === 'ja' ? 'カテゴリ × 要素マトリクス' : 'Category × Element Matrix'}</h3>
+                            <table class="matrix-table"><tr><th>${currentLanguage === 'ja' ? 'カテゴリ＼要素' : 'Category \ Element'}</th>${elems.map(e => `<th>${e}</th>`).join('')}</tr>
+                            ${cats.map(c => `<tr><td class="cat">${c}</td>${elems.map(e => { const x = cells.find(v => v.category === c && v.element === e); return `<td class="${x.gap === maxGap && maxGap >= 20 ? 'gap-high' : ''}"><div class="cell-big">${x.fulfillment}</div><div class="cell-meta">${currentLanguage === 'ja' ? '充足度' : 'Fulfillment'}<br>${currentLanguage === 'ja' ? '重要度' : 'Importance'} ${x.importance}<br>${currentLanguage === 'ja' ? 'ギャップ' : 'Gap'} ${x.gap}</div></td>`; }).join('')}</tr>`).join('')}
+                            </table>
+                        </div>
                     </div>
                 `;
             });
@@ -2689,68 +3633,26 @@
             resultCardsDiv.innerHTML = html;
         }
 
+
         function calculatePaidResults() {
             const questions = getPaidQuestions();
             const domains = {};
-            const subdomains = {};
-
+            const cells = [];
             questions.forEach((question, index) => {
-                const answer = paidAnswers[index];
-                const score = answer.score || 1;
-                const alignment = Math.round((score / 5) * 100);
-                const gap = 5 - score;
-
-                if (!domains[question.domainKey]) {
-                    domains[question.domainKey] = {
-                        label: question.domain,
-                        total: 0,
-                        count: 0,
-                        gap: 0
-                    };
-                }
-
-                if (!subdomains[question.subdomainKey]) {
-                    subdomains[question.subdomainKey] = {
-                        label: question.subdomain,
-                        domainKey: question.domainKey,
-                        total: 0,
-                        count: 0,
-                        gap: 0
-                    };
-                }
-
-                domains[question.domainKey].total += alignment;
+                const answer = paidAnswers[index] || {};
+                const fulfillment = Math.round((answer.fulfillment || 1) / 5 * 100);
+                const importance = Math.round((answer.importance || 1) / 5 * 100);
+                const gap = gapOf(answer);
+                if (!domains[question.domainKey]) domains[question.domainKey] = {label: question.domain, total: 0, count: 0};
+                domains[question.domainKey].total += fulfillment;
                 domains[question.domainKey].count += 1;
-                domains[question.domainKey].gap += gap;
-                subdomains[question.subdomainKey].total += alignment;
-                subdomains[question.subdomainKey].count += 1;
-                subdomains[question.subdomainKey].gap += gap;
+                cells.push({key: question.categoryKey + ' × ' + question.elementKey, domainKey: question.domainKey, domain: question.domain, category: question.category, element: question.element, categoryKey: question.categoryKey, elementKey: question.elementKey, fulfillment, importance, gap});
             });
-
             const percentages = {};
-            Object.keys(domains).forEach(key => {
-                percentages[key] = Math.round(domains[key].total / domains[key].count);
-            });
-
-            const subScores = Object.keys(subdomains).map(key => ({
-                key,
-                label: subdomains[key].label,
-                domainKey: subdomains[key].domainKey,
-                percentage: Math.round(subdomains[key].total / subdomains[key].count),
-                gap: subdomains[key].gap
-            }));
-
-            const overall = Math.round(
-                Object.values(percentages).reduce((sum, value) => sum + value, 0) /
-                Object.keys(percentages).length
-            );
-
-            const focus = [...subScores].sort((a, b) => {
-                if (b.gap !== a.gap) return b.gap - a.gap;
-                return a.percentage - b.percentage;
-            })[0];
-
-            return { percentages, subScores, overall, focus };
+            Object.keys(domains).forEach(key => { percentages[key] = Math.round(domains[key].total / domains[key].count); });
+            const overall = Math.round(Object.values(percentages).reduce((s,v)=>s+v,0) / Object.keys(percentages).length);
+            const focus = [...cells].sort((a,b)=>b.gap-a.gap)[0];
+            return {percentages, cells, subScores: cells, overall, focus};
         }
 
         function showPaidResults() {
@@ -2765,47 +3667,13 @@
 
             trackEvent('paid_assessment_complete', {
                 overall_score: result.overall,
-                focus_subdomain: result.focus ? result.focus.key : ''
+                focus_cell: result.focus ? result.focus.key : ''
             });
         }
 
-        function getPaidTheme(subdomainKey) {
-            const jaThemes = {
-                '体調・エネルギー': ['土台を整える', 'まずは気分や体調の波を責めずに、睡眠・食事・休息のような基本の土台を見直してみてください。'],
-                '生活リズム・健康習慣': ['戻れるリズムを作る', '完璧な習慣よりも、崩れたときに戻れる小さなリズムを一つ作ることが今月の支えになりそうです。'],
-                '回復・メンタル安定': ['休む力を取り戻す', '今月は「何を頑張るか」よりも、「どこで回復するか」を先に見てみるとよさそうです。'],
-                '安心できるつながり': ['安心できる場所を増やす', '一人で整えようとしすぎず、少し安心して話せる人や場所を思い出してみてください。'],
-                '境界線・距離感': ['ちょうどよい距離を選ぶ', '近づくことだけが関係を大切にする方法ではありません。少し距離を調整することも選択肢です。'],
-                '助けを求める力': ['一人で抱えない', '全部を話さなくても大丈夫です。一つだけ相談する、少しだけ頼るところから始めてみてください。'],
-                'やりたいこと': ['小さな興味を拾う', '大きな目標を決める前に、少し気になることや、やってみたいことの小さなサインを拾ってみてください。'],
-                '目標への前進': ['一つ試してみる', '結果を出すより、まず一度試すことを今月のアクションにしてみると動きやすくなりそうです。'],
-                '夢・自己実現': ['自分のための時間を戻す', '忙しさの中に、15分でも自分の成長や関心のための時間を戻してみてください。'],
-                '義務・責任': ['背負っているものを見直す', '家族や仕事への責任を一度書き出し、本当に自分が引き受けたいものと軽くできるものを分けてみてください。'],
-                '自分の意思': ['自分の本音を確認する', '人の期待だけで動いていないかを見ながら、本当はどうしたいかを一つだけ言葉にしてみてください。'],
-                '世の中への貢献': ['意味を小さく見つける', '大きな使命を探すより、今やっていることが誰の何に少し役立っているかを見てみてください。'],
-                '安定（現在の入りと出）': ['見える状態にする', '完璧な管理より、まず一つの数字を見ることから始めてみてください。'],
-                '安心感（将来への備え）': ['見通しを増やす', '不安を消すより、収入・支出・予定のうち一つだけ見通しを増やすことが助けになりそうです。'],
-                '自由（使い方とメンタリティ）': ['小さな選択肢を増やす', '大きな自由を目指す前に、自分の価値観に合う小さな選択肢を一つ増やしてみてください。']
-            };
-            const enThemes = {
-                '体調・エネルギー': ['Stabilize the foundation', 'Start with the basics: sleep, food, rest, and the signals your body or mood has been sending.'],
-                '生活リズム・健康習慣': ['Create a rhythm you can return to', 'Instead of a perfect routine, choose one small rhythm that helps you come back to yourself.'],
-                '回復・メンタル安定': ['Recover before you push', 'This month may be less about trying harder and more about identifying where recovery can happen.'],
-                '安心できるつながり': ['Increase safe connection', 'You may not need to handle everything alone. Think of one person or place that feels a little safe.'],
-                '境界線・距離感': ['Choose the right distance', 'Caring does not always mean getting closer. Adjusting distance can also protect the relationship.'],
-                '助けを求める力': ['Do not carry it alone', 'You do not have to explain everything. Start by asking for one small kind of support.'],
-                'やりたいこと': ['Notice small interests', 'Before forcing a big goal, notice small signs of curiosity or desire.'],
-                '目標への前進': ['Try one thing', 'Make this month about testing one small action rather than producing a perfect result.'],
-                '夢・自己実現': ['Bring back time for yourself', 'Even 15 minutes for growth, learning, or curiosity can help you reconnect with yourself.'],
-                '義務・責任': ['Review what you are carrying', 'Write down your family, work, and life responsibilities, then separate what you truly choose from what could be lighter.'],
-                '自分の意思': ['Check your honest values', 'Notice where you may be moving only from others’ expectations, and name one thing you honestly want.'],
-                '世の中への貢献': ['Find meaning in smaller places', 'You do not need a grand purpose. Look for who or what your current actions may be helping.'],
-                '安定（現在の入りと出）': ['Make it visible', 'Instead of perfect control, start by looking at one number clearly.'],
-                '安心感（将来への備え）': ['Increase visibility', 'Rather than trying to erase anxiety, create a little more visibility around income, spending, or plans.'],
-                '自由（使い方とメンタリティ）': ['Add one small option', 'Before aiming for big freedom, add one small choice that better matches your values.']
-            };
-            const theme = (currentLanguage === 'ja' ? jaThemes : enThemes)[subdomainKey];
-            return theme || (currentLanguage === 'ja' ? ['今月のテーマ', 'ギャップのある場所を、次の小さな行動のヒントとして見てみてください。'] : ['Monthly Theme', 'Use the largest gap as a hint for your next small action.']);
+        function getPaidTheme(focus) {
+            if (currentLanguage === 'ja') return ['ギャップの大きいセルを見る', `「${focus.domain}｜${focus.category} × ${focus.element}」は重要度${focus.importance}に対して充足度${focus.fulfillment}、ギャップ${focus.gap}です。重視しているのに満たされていないところとして、今月小さく動かす候補にしてください。`];
+            return ['Look at the largest gap', `${focus.domain} | ${focus.category} × ${focus.element}: importance ${focus.importance}, fulfillment ${focus.fulfillment}, gap ${focus.gap}. Because this matters to you but is not yet fulfilled, treat it as a candidate for one small move this month.`];
         }
 
         function displayPaidResultCards(result) {
@@ -2818,7 +3686,7 @@
                 '使命': { class: 'purpose', name: copy.categories.purpose.resultName, desc: copy.categories.purpose.desc },
                 '財務': { class: 'finance', name: copy.categories.finance.resultName, desc: copy.categories.finance.desc }
             };
-            const [themeTitle, themeBody] = getPaidTheme(result.focus.key);
+            const [themeTitle, themeBody] = getPaidTheme(result.focus);
 
             let html = `
                 <div class="monthly-theme-card">
@@ -2830,7 +3698,10 @@
             Object.keys(result.percentages).forEach(cat => {
                 const info = categoryMap[cat];
                 const percentage = result.percentages[cat];
-                const subScores = result.subScores.filter(item => item.domainKey === cat);
+                const cells = result.cells.filter(item => item.domainKey === cat);
+                const cats = [...new Set(cells.map(x => x.category))];
+                const elems = [...new Set(cells.map(x => x.element))];
+                const maxGap = Math.max(...cells.map(x => x.gap));
                 html += `
                     <div class="result-card ${info.class}">
                         <h3>
@@ -2845,15 +3716,10 @@
                         </div>
                         <div class="result-description">${getDescription(percentage)}</div>
                         <div class="subscore-section">
-                            <h3>${currentLanguage === 'ja' ? '3つの視点' : 'Three lenses'}</h3>
-                            ${subScores.map(sub => `
-                                <div class="subscore-card">
-                                    <div class="subscore-head"><span>${sub.label}</span><span>${sub.percentage}%</span></div>
-                                    <div class="result-bar">
-                                        <div class="result-bar-fill" style="width: ${sub.percentage}%"></div>
-                                    </div>
-                                </div>
-                            `).join('')}
+                            <h3>${currentLanguage === 'ja' ? 'カテゴリ × 要素マトリクス' : 'Category × Element Matrix'}</h3>
+                            <table class="matrix-table"><tr><th>${currentLanguage === 'ja' ? 'カテゴリ＼要素' : 'Category \ Element'}</th>${elems.map(e => `<th>${e}</th>`).join('')}</tr>
+                            ${cats.map(c => `<tr><td class="cat">${c}</td>${elems.map(e => { const x = cells.find(v => v.category === c && v.element === e); return `<td class="${x.gap === maxGap && maxGap >= 20 ? 'gap-high' : ''}"><div class="cell-big">${x.fulfillment}</div><div class="cell-meta">${currentLanguage === 'ja' ? '充足度' : 'Fulfillment'}<br>${currentLanguage === 'ja' ? '重要度' : 'Importance'} ${x.importance}<br>${currentLanguage === 'ja' ? 'ギャップ' : 'Gap'} ${x.gap}</div></td>`; }).join('')}</tr>`).join('')}
+                            </table>
                         </div>
                     </div>
                 `;
@@ -2875,15 +3741,15 @@
                     '目的は、自分を評価したり、タイプ分けしたりすることではありません。忙しさの中で見えにくくなった現在地を、定期的に確認するためのチェックインとして使ってください。'
                 ],
                 howTo: [
-                    '各質問に対して、AとBのどちらに近いかを1〜5のバーで回答します。',
-                    '5 = Aにかなり近い / 3 = どちらともいえない / 1 = Bにかなり近い',
-                    'Aは整っている状態、Bはギャップや負荷が出ている状態として設計しています。'
+                    'カテゴリ×要素の各セルで、重要度と充足度をそれぞれ1〜5で回答します。',
+                    '重要度 5 = とても大事 / 1 = 大事ではない。充足度 5 = 満たされている / 1 = 満たされていない',
+                    'ギャップ = ((重要度-1)/4) × (100-充足度)。重視しているのに満たされていないセルほど大きくなります。'
                 ],
                 scoreTitle: 'スコアの見方',
                 scoreBody: [
-                    '質問ごとのスコア = 回答値 ÷ 5 × 100',
-                    'サブスコア = 各サブ領域3問の平均',
-                    '領域スコア = 各領域3サブスコアの平均',
+                    '充足度 = 充足の回答値 ÷ 5 × 100、重要度 = 重視の回答値 ÷ 5 × 100',
+                    'セル = カテゴリ×要素ごとに重要度・充足度・ギャップを表示',
+                    '領域スコア = その領域の全セルの充足度の平均',
                     '総合スコア = 5領域の平均',
                     'ギャップが大きい場所は、今月少し意識を向けるヒントとして見てみてください。'
                 ],
@@ -2897,7 +3763,7 @@
                 domains: [
                     {
                         name: '健康 / Health',
-                        definition: '身体的・メンタル的なウェルビーイング。体調、気分、生活リズム、回復力など、自分の毎日の土台となる状態を見る領域。',
+                        definition: '体・心・生活リズム（カテゴリ）を、状態・回復・習慣（要素）で見る領域。各セルで重要度と充足度を分けて聞く。',
                         subdomains: [
                             { name: '体調・エネルギー', questions: ['気分や体調が安定した日々を送れている', '朝起きたとき、ある程度エネルギーがある', '今の生活は、自分の心身に合っていると感じる'] },
                             { name: '生活リズム・健康習慣', questions: ['自分に合った生活リズムがある', '自分の健康のためにしていることがある', '眠る時間や休む時間を大切にできている'] },
@@ -2908,7 +3774,7 @@
                     },
                     {
                         name: '人間関係 / Relationships',
-                        definition: '家族、友人、パートナー、職場、コミュニティとのつながり。安心して関われる感覚、ちょうどよい距離感、必要なときに助けを求められる力を見る領域。',
+                        definition: '家族・パートナー・周りとの関わり（カテゴリ）を、love & intimacy・trust・time・support（要素）で見る領域。',
                         subdomains: [
                             { name: '安心できるつながり', questions: ['安心して話せる人がいる', '人と会った後、あたたかい気持ちになることがある', '人との関係の中で、自分らしくいられる'] },
                             { name: '境界線・距離感', questions: ['大切な人と、ちょうどよい距離感で関われている', '無理をせずにいられる関係がある', '人の期待に合わせすぎず、自分の気持ちも大切にできている'] },
@@ -2918,8 +3784,8 @@
                         actions: ['一人に近況を送る', '一つだけ頼みごとをする', '断りたいことを一つ断る']
                     },
                     {
-                        name: '目標 / Ambition',
-                        definition: '自己実現や、やりたいことに向かう感覚。目標の明確さ、前進感、成長している実感を見る領域。',
+                        name: '目標 / Ambitions',
+                        definition: 'やりたいこと・仕事・挑戦・学び（カテゴリ）を、情熱・進捗・自己実現感（要素）で見る領域。',
                         subdomains: [
                             { name: 'やりたいこと', questions: ['今、自分がやりたいことが少しずつ見えている', '今月、自分が大切にしたいことがある程度わかっている', '自分の将来を考えたとき、少し楽しみがある'] },
                             { name: '目標への前進', questions: ['やりたいことに向けて、小さく行動できている', '今月、自分が少し前に進んだ感覚がある', '考えるだけで終わらず、何かを試せている'] },
@@ -2929,8 +3795,8 @@
                         actions: ['気になることを10分だけ調べる', 'やりたいことを3つ書き出す', '今週できる一歩を一つ決める']
                     },
                     {
-                        name: '使命 / Purpose',
-                        definition: '自分が負っている役割、責任、義務と、それに対する納得感。仕事上の責任だけではなく、家族、ケア、生活、コミュニティの中で担っている役割も含む領域。',
+                        name: '責務 / Responsibility',
+                        definition: '家族への責務・仕事の責務・社会への貢献（カテゴリ）を、負担感・納得感・持続可能性（要素）で見る領域。',
                         subdomains: [
                             { name: '義務・責任', questions: ['今の自分が担っている役割を理解している', '家族や仕事への責任に、自分なりの納得感がある', 'やるべきことに追われるだけでなく、自分で選んでいる感覚がある'] },
                             { name: '自分の意思', questions: ['今の生活や仕事は、自分が大切にしたい価値観と大きくズレていない', '迷ったとき、自分なりの判断軸を持てている', '人の期待だけではなく、自分の本音も見失わずにいられる'] },
@@ -2941,7 +3807,7 @@
                     },
                     {
                         name: 'お金 / Finances',
-                        definition: '経済的な安定、自由、安心感。収入や支出の把握だけでなく、お金に対する不安、選択肢、自分に必要なものへ使う許可も含む領域。',
+                        definition: '収入・貯蓄・支出（カテゴリ）を、安定・安心・自由（要素）で見る領域。',
                         subdomains: [
                             { name: '安定（現在の入りと出）', questions: ['今のお金の状態を、ある程度把握できている', '収入・支出・貯蓄のバランスを見直せている', 'お金のことを避けずに見ることができている'] },
                             { name: '安心感（将来への備え）', questions: ['将来を考えると、最低限の安心感がある', '日々のお金の使い方に、大きな不安を感じすぎていない', 'お金の不安が、日常の判断を支配しすぎていない'] },
@@ -2960,15 +3826,15 @@
                     'The goal is not to label you or judge your life. Use it as a regular check-in to notice where you are now, what feels aligned, and what may need attention next.'
                 ],
                 howTo: [
-                    'For each question, use the 1–5 slider to choose whether A or B feels closer.',
-                    '5 = very close to A / 3 = neutral / 1 = very close to B',
-                    'A describes a more aligned state; B describes a gap or strain that may be present.'
+                    'For each category × element cell, answer importance and fulfillment separately on a 1–5 scale.',
+                    'Importance 5 = very important / 1 = not important. Fulfillment 5 = fulfilled / 1 = not fulfilled',
+                    'Gap = ((importance-1)/4) × (100-fulfillment). The more it matters and the less fulfilled it is, the larger the gap.'
                 ],
                 scoreTitle: 'How to Read the Score',
                 scoreBody: [
-                    'Question score = answer value ÷ 5 × 100',
-                    'Sub-score = average of the three questions in each lens',
-                    'Domain score = average of the three lenses in each domain',
+                    'Fulfillment = fulfillment answer ÷ 5 × 100; Importance = importance answer ÷ 5 × 100',
+                    'Cell = importance, fulfillment, and gap for each category × element',
+                    'Domain score = average fulfillment across all cells in the domain',
                     'Overall score = average of the five domain scores',
                     'A larger gap is not a failure. Treat it as a useful hint for where to place gentle attention this month.'
                 ],
@@ -2982,7 +3848,7 @@
                 domains: [
                     {
                         name: 'Health',
-                        definition: 'Physical and mental well-being: energy, mood, rhythm, recovery, and the basic state that supports your daily life.',
+                        definition: 'Body, mind, and daily rhythm (categories) seen through state, recovery, and habits (elements), with importance and fulfillment asked separately.',
                         subdomains: [
                             { name: 'Energy and Physical State', questions: ['My mood and physical condition feel steady day to day', 'I wake up with some energy in the morning', 'My current lifestyle feels supportive for my body and mind'] },
                             { name: 'Rhythm and Health Habits', questions: ['I have a daily rhythm that suits me', 'I do something regularly for my health', 'I value sleep and rest time'] },
@@ -2993,7 +3859,7 @@
                     },
                     {
                         name: 'Relationships',
-                        definition: 'Connection with family, friends, partners, work, and community: supportive relationships, boundaries, and the ability to ask for help.',
+                        definition: 'Family, partner, and people around you (categories) seen through love & intimacy, trust, time, and support (elements).',
                         subdomains: [
                             { name: 'Supportive Connection', questions: ['I have someone I can talk to safely', 'After spending time with people, I sometimes feel warm or supported', 'I can be myself in my relationships'] },
                             { name: 'Boundaries and Distance', questions: ['I can keep a healthy distance with people I care about', 'There are relationships where I do not have to force myself', 'I can respect others’ expectations while still honoring my own feelings'] },
@@ -3003,8 +3869,8 @@
                         actions: ['Send one person a short update', 'Ask for one small favor', 'Say no to one thing you do not want to carry']
                     },
                     {
-                        name: 'Ambition',
-                        definition: 'Your sense of self-realization and movement toward what you want: clarity, progress, growth, and future direction.',
+                        name: 'Ambitions',
+                        definition: 'What you want, work & challenge, and learning (categories) seen through passion, progress, and self-realization (elements).',
                         subdomains: [
                             { name: 'Clarity of What You Want', questions: ['I can somewhat see what I want to do now', 'I have some sense of what matters to me this month', 'When I think about the future, there is something I can feel curious about'] },
                             { name: 'Action and Progress', questions: ['I am taking small actions toward what I want', 'I feel that I moved forward a little this month', 'I have tried something instead of only thinking about it'] },
@@ -3014,8 +3880,8 @@
                         actions: ['Research something you are curious about for 10 minutes', 'Write down three things you want to try', 'Choose one step you can take this week']
                     },
                     {
-                        name: 'Purpose',
-                        definition: 'Your roles, responsibilities, and obligations, and how much they feel meaningful or chosen. This includes family, care, work, life responsibilities, and community roles.',
+                        name: 'Responsibility',
+                        definition: 'Family responsibility, work responsibility, and contribution to society (categories) seen through burden, acceptance, and sustainability (elements).',
                         subdomains: [
                             { name: 'Acceptance of Roles and Responsibilities', questions: ['I understand the roles I am currently holding', 'I feel some acceptance around my responsibilities to family or work', 'I feel that I am choosing, not only being chased by what I must do'] },
                             { name: 'Alignment with Values', questions: ['My life and work are not too far from what I value', 'When I feel unsure, I have some inner standard to return to', 'I can keep sight of my honest feelings, not only others’ expectations'] },
@@ -3026,7 +3892,7 @@
                     },
                     {
                         name: 'Finances',
-                        definition: 'Financial stability, freedom, and ease: clarity around money, anxiety, options, and permission to spend on what supports you.',
+                        definition: 'Income, savings, and spending (categories) seen through stability, security, and freedom (elements).',
                         subdomains: [
                             { name: 'Clarity and Management', questions: ['I have some grasp of my current money situation', 'I review the balance of income, spending, and savings', 'I can look at money instead of avoiding it'] },
                             { name: 'Ease and Stability', questions: ['When I think about the future, I have a basic sense of security', 'My daily spending does not create too much anxiety', 'Money anxiety does not dominate my daily decisions'] },
@@ -3173,58 +4039,15 @@
         function buildAssessmentPdfHtml() {
             const content = ASSESSMENT_PDF_CONTENT[currentLanguage] || ASSESSMENT_PDF_CONTENT.ja;
             const labels = content.labels;
+            const paidQuestionsAll = getPaidQuestions();
             const domainsHtml = content.domains.map((domain, domainIndex) => {
-                const subdomainsHtml = domain.subdomains.map((subdomain, subIndex) => {
-                    const paidQuestions = getPaidQuestions().filter(item => {
-                        const globalIndex = domainIndex * 9 + subIndex * 3;
-                        return getPaidQuestions().slice(globalIndex, globalIndex + 3).includes(item);
-                    });
-                    const questionsHtml = paidQuestions.map((questionItem, questionIndex) => {
-                        const number = domainIndex * 9 + subIndex * 3 + questionIndex + 1;
-                        return `
-                            <tr>
-                                <td class="q-number">${number}</td>
-                                <td>${escapeHtml(questionItem.question)}</td>
-                                <td>${escapeHtml(questionItem.optionA)}</td>
-                                <td>${escapeHtml(questionItem.optionB)}</td>
-                                <td class="score-cell"></td>
-                            </tr>
-                        `;
-                    }).join('');
-                    return `
-                        <h3>${escapeHtml(subdomain.name)}</h3>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Question</th>
-                                    <th>${escapeHtml(labels.current)}</th>
-                                    <th>${escapeHtml(labels.ideal)}</th>
-                                    <th>1-5</th>
-                                </tr>
-                            </thead>
-                            <tbody>${questionsHtml}</tbody>
-                        </table>
-                    `;
+                const domainQuestions = paidQuestionsAll.filter(q => q.domain === domain.name.split(' / ')[0] || ['Health','Relationships','Ambitions','Responsibility','Money'][domainIndex] === q.domain);
+                const cats = [...new Set(domainQuestions.map(q => q.category))];
+                const subdomainsHtml = cats.map(cat => {
+                    const rows = domainQuestions.filter(q => q.category === cat).map(q => `<tr><td>${escapeHtml(q.category)} × ${escapeHtml(q.element)}<br>${escapeHtml(q.question)}</td><td class="score-cell"></td><td class="score-cell"></td></tr>`).join('');
+                    return `<h3>${escapeHtml(cat)}</h3><table><thead><tr><th>${currentLanguage === 'ja' ? 'カテゴリ × 要素' : 'Category × Element'}</th><th>${currentLanguage === 'ja' ? '重要度 1-5' : 'Importance 1-5'}</th><th>${currentLanguage === 'ja' ? '充足度 1-5' : 'Fulfillment 1-5'}</th></tr></thead><tbody>${rows}</tbody></table>`;
                 }).join('');
-
-                return `
-                    <section class="domain-section">
-                        <h2>${escapeHtml(domain.name)}</h2>
-                        <p><strong>${escapeHtml(labels.definition)}:</strong> ${escapeHtml(domain.definition)}</p>
-                        ${subdomainsHtml}
-                        <div class="reflection-grid">
-                            <div>
-                                <h3>${escapeHtml(labels.reflection)}</h3>
-                                ${renderPdfList(domain.reflection)}
-                            </div>
-                            <div>
-                                <h3>${escapeHtml(labels.action)}</h3>
-                                ${renderPdfList(domain.actions)}
-                            </div>
-                        </div>
-                    </section>
-                `;
+                return `<section class="domain-section"><h2>${escapeHtml(domain.name)}</h2><p><strong>${escapeHtml(labels.definition)}:</strong> ${escapeHtml(domain.definition)}</p>${subdomainsHtml}<div class="reflection-grid"><div><h3>${escapeHtml(labels.reflection)}</h3>${renderPdfList(domain.reflection)}</div><div><h3>${escapeHtml(labels.action)}</h3>${renderPdfList(domain.actions)}</div></div></section>`;
             }).join('');
 
             return `
@@ -3382,7 +4205,7 @@
         }
 
         function getDomainHint(domainKey, focusSubScores) {
-            const focusNames = focusSubScores.map(item => item.label).join('・');
+            const focusNames = focusSubScores.map(item => item.category + ' × ' + item.element).join('・');
             const hints = {
                 '健康': `健康全体では、まず「体力がない」とまとめず、${focusNames}のどこに負荷が出ているかを見るのが大切です。生活リズム、回復、体調のうち一つだけを選び、今週できる最小の調整に落としてみてください。`,
                 '人間関係': `人間関係全体では、相手を変えるよりも、${focusNames}に関わる自分の選択肢を増やすことが助けになります。近づく、離れる、頼る、断るのどれが今月必要かを見てみてください。`,
@@ -3390,12 +4213,12 @@
                 '使命': `使命全体では、人生の目的を無理に決めるよりも、${focusNames}に出ている重さを具体化することが先です。家族・仕事・生活上の責任を分けて、自分が本当に引き受けたいものを確認してみてください。`,
                 '財務': `お金全体では、金額だけではなく、${focusNames}が安心感にどう影響しているかを見ます。大きな計画より、まず一つの数字、一つの支出、一つの選択肢を見える状態にしてみてください。`
             };
-            return hints[domainKey] || 'この領域では、スコアが低いサブ項目から一つだけ選び、今週できる小さな行動に落としてみてください。';
+            return hints[domainKey] || 'この領域では、ギャップが大きいセルから一つだけ選び、今週できる小さな行動に落としてみてください。';
         }
 
         function buildAssessmentResultPdfHtml(result) {
             const copy = t();
-            const [themeTitle, themeBody] = getPaidTheme(result.focus.key);
+            const [themeTitle, themeBody] = getPaidTheme(result.focus);
             const reportDate = new Intl.DateTimeFormat('ja-JP', {
                 year: 'numeric',
                 month: '2-digit',
@@ -3414,7 +4237,7 @@
                 const info = categoryMap[domainKey];
                 const definition = domainDefinitions[index];
                 const subScores = result.subScores.filter(item => item.domainKey === domainKey);
-                const sortedSubScores = [...subScores].sort((a, b) => a.percentage - b.percentage);
+                const sortedSubScores = [...subScores].sort((a, b) => b.gap - a.gap);
                 const focusGuides = sortedSubScores.slice(0, 2).map(item => getRichGuide(item.key));
                 const domainQuestions = focusGuides.flatMap(guide => [guide.idealPrompt, guide.gapPrompt]).slice(0, 4);
                 const domainActions = [...new Set(focusGuides.flatMap(guide => guide.actions))].slice(0, 4);
@@ -3435,11 +4258,11 @@
                                 return `
                                     <article class="sub-detail">
                                         <div class="sub-title">
-                                            <strong>${escapeHtml(sub.label)}</strong>
-                                            <span>${sub.percentage}%</span>
+                                            <strong>${escapeHtml(sub.category)} × ${escapeHtml(sub.element)}</strong>
+                                            <span>充足度 ${sub.fulfillment}% / 重要度 ${sub.importance}% / ギャップ ${sub.gap}</span>
                                         </div>
-                                        <div class="bar sub-bar"><span style="width:${sub.percentage}%"></span></div>
-                                        <p class="sub-definition"><b>${escapeHtml(guide.definition)}</b> ${escapeHtml(getScoreNarrative(sub.label, sub.percentage, 'sub'))}</p>
+                                        <div class="bar sub-bar"><span style="width:${sub.fulfillment}%"></span></div>
+                                        <p class="sub-definition"><b>${escapeHtml(guide.definition)}</b> ${escapeHtml(getScoreNarrative(sub.category + ' × ' + sub.element, sub.fulfillment, 'sub'))}</p>
                                         <p class="sub-driver"><b>満足度を左右しやすいもの：</b>${escapeHtml(guide.drivers)}</p>
                                     </article>
                                 `;

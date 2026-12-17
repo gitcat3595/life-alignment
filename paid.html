@@ -162,6 +162,19 @@ footer.site.en{color:var(--navy-ink);}
 .domain-score{font-size:25px;}
 }
 
+/* matrix */
+.matrix-wrap{overflow-x:auto;margin-top:14px;}
+table.matrix{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;}
+table.matrix th,table.matrix td{border:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:top;}
+table.matrix th{background:var(--paper-off);font-weight:900;}
+table.matrix td.cat{text-align:left;font-weight:900;background:var(--paper);}
+.cell-score{font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;}
+.cell-meta{color:var(--ink-soft);font-size:11.5px;line-height:1.55;margin-top:3px;}
+td.gap-high{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px;}
+.gap-note{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin:12px 0 0;}
+.pair-block{margin-bottom:26px;}
+.pair-label{font-size:14px;font-weight:900;color:var(--navy-ink);margin:0 0 10px;}
+.pair-label span{color:#ff6b71;font-family:"Archivo",sans-serif;margin-right:8px;}
 /* ---------- LP: measures / flow ---------- */
 .measures-list .domain-card:last-child{margin-bottom:0;}
 .elem-line.en-line{font-family:"Archivo","Noto Sans JP",sans-serif; font-size:12px; letter-spacing:.02em; margin-top:2px;}
@@ -173,10 +186,10 @@ footer.site.en{color:var(--navy-ink);}
 <div class="brand-mark en">L<span class="slash">/</span>A</div>
 <div class="brand-sub">Life Alignment</div>
 <h1>ライフアライメント診断 詳細版</h1>
-<p class="lead">5つの領域と、その中にある15の要素を測る詳細版です。簡易版（15問）では見えない「どの要素に現在地があるか」まで並べて見ます。<span class="soft">スコアは良い・悪いの判定ではなく、今の状態を写す数字です。</span></p>
+<p class="lead">5つの領域を「カテゴリ（どこを見るか）×要素（何を見るか）」のマトリクスで測る詳細版です。各セルで、その要素をどれだけ重視しているかと、今どれだけ満たされているかを分けて聞き、重視しているのに満たされていないギャップを出します。<span class="soft">スコアは良い・悪いの判定ではなく、今の状態を写す数字です。</span></p>
 <div class="band-stats">
-<span>全 <b>72</b> 問・約8分</span>
-<span><b>5</b> 領域 × <b>3</b> 要素（15要素）</span>
+<span>全 <b>75</b> 画面・約13分</span>
+<span><b>48</b> セル × 重視・充足</span>
 <span>結果はその場で表示</span>
 </div>
 </header>
@@ -186,105 +199,9 @@ footer.site.en{color:var(--navy-ink);}
 <div class="sec-head">
 <span class="sec-no en">MEASURES</span>
 <h2>何を測るか<span class="en">WHAT IT MEASURES</span></h2>
-<p>5つの領域を、それぞれ3つの要素に分けて測ります。各要素が「何を見ているか」を並べます。</p>
+<p>カテゴリは「どこを見るか」、要素は「何を見るか」です。2つを掛け合わせたセルごとに、重要度と充足度を聞きます。</p>
 </div>
-<div class="measures-list">
-<article class="domain-card">
-<div class="domain-head"><span class="no en">01</span><h3>健康<span class="en">HEALTH</span></h3><span class="taste en">Physical</span></div>
-<p class="domain-def">身体的・メンタル的なウェルビーイング。体調、気分、生活リズム、回復力など、毎日の土台となる状態を見る領域。</p>
-<div class="elem">
-<div class="elem-head"><h4>体調・エネルギー<span class="en">Physical Vitality &amp; Stamina</span></h4></div>
-<p class="elem-line">日々の体力、気分の安定、朝の起きやすさ、今の生活が自分の心身に合っている感覚を見る。</p>
-<p class="elem-line en-line">Measures: your daily energy and steadiness — how you wake, how long your stamina lasts, and whether your current life fits your body and mind.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>生活リズム・健康習慣<span class="en">Rhythm &amp; Daily Habits</span></h4></div>
-<p class="elem-line">自分に合った生活リズムがあるか、健康のために続けている小さな習慣があるかを見る。</p>
-<p class="elem-line en-line">Measures: the rhythm underneath your days — sleep, rest, and the small health habits you actually keep.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>回復・メンタル安定<span class="en">Mental Steadiness &amp; Recovery</span></h4></div>
-<p class="elem-line">疲れたときに休めるか、ストレスを感じたときに自分を整える方法があるかを見る。</p>
-<p class="elem-line en-line">Measures: your mental steadiness under load — whether you can rest when tired and return yourself to balance when stressed.</p>
-</div>
-</article>
-<article class="domain-card">
-<div class="domain-head"><span class="no en">02</span><h3>人間関係<span class="en">RELATIONSHIPS</span></h3><span class="taste en">Familial &amp; Social</span></div>
-<p class="domain-def">家族、友人、パートナー、職場、コミュニティとのつながり。安心して関われる感覚、ちょうどよい距離感、必要なときに助けを求められる力を見る領域。</p>
-<div class="elem">
-<div class="elem-head"><h4>安心できるつながり<span class="en">Love, Intimacy &amp; Trust</span></h4></div>
-<p class="elem-line">安心して話せる人、自分らしくいられる関係、会ったあとにあたたかさが残るつながりを見る。</p>
-<p class="elem-line en-line">Measures: closeness you can trust — people you can talk to honestly, be yourself with, and leave feeling warmer.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>境界線・距離感<span class="en">Boundaries &amp; Chosen Distance</span></h4></div>
-<p class="elem-line">人との距離を自分で調整できるか、相手に合わせすぎずに関われるかを見る。</p>
-<p class="elem-line en-line">Measures: whether the distance is yours to choose — engaging without over-adapting, and protecting your own space.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>助けを求める力<span class="en">Asking for &amp; Receiving Support</span></h4></div>
-<p class="elem-line">困ったときに一人で抱え込まず、誰かに相談したり頼ったりできるかを見る。</p>
-<p class="elem-line en-line">Measures: your ability to ask — reaching for support early instead of carrying everything alone.</p>
-</div>
-</article>
-<article class="domain-card">
-<div class="domain-head"><span class="no en">03</span><h3>目標<span class="en">GOALS</span></h3><span class="taste en">Vocational &amp; Mental</span></div>
-<p class="domain-def">自己実現や、やりたいことに向かう感覚。目標の明確さ、前進感、成長している実感を見る領域。</p>
-<div class="elem">
-<div class="elem-head"><h4>やりたいこと<span class="en">Clarity of Direction</span></h4></div>
-<p class="elem-line">今やりたいこと、気になること、今大切にしたいことが見えているかを見る。</p>
-<p class="elem-line en-line">Measures: whether what you want is in focus — the aims and interests that currently matter to you.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>目標への前進<span class="en">Achievement &amp; Progress</span></h4></div>
-<p class="elem-line">やりたいことや目標に向けて小さく動けているか、前に進んでいる感覚があるかを見る。</p>
-<p class="elem-line en-line">Measures: movement — small actions taken, progress you can feel, and recent achievement.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>夢・自己実現<span class="en">Growth &amp; Self-Realization</span></h4></div>
-<p class="elem-line">夢、将来像、自分の成長につながる時間を持てているかを見る。</p>
-<p class="elem-line en-line">Measures: growth toward the person you intend to become — dreams, a future picture, and time invested in becoming.</p>
-</div>
-</article>
-<article class="domain-card">
-<div class="domain-head"><span class="no en">04</span><h3>使命<span class="en">MISSION</span></h3><span class="taste en">Spiritual</span></div>
-<p class="domain-def">自分が負っている役割、責任、義務と、それに対する納得感。仕事上の責任だけでなく、家族、ケア、生活、コミュニティの中で担っている役割も含む領域。</p>
-<div class="elem">
-<div class="elem-head"><h4>義務・責任<span class="en">Roles &amp; Responsibilities, Chosen</span></h4></div>
-<p class="elem-line">家族、仕事、生活上の義務や責任を理解し、自分なりに納得して引き受けられているかを見る。</p>
-<p class="elem-line en-line">Measures: whether your responsibilities are understood and accepted as your own — not simply imposed.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>自分の意思<span class="en">Living by Your Own Values</span></h4></div>
-<p class="elem-line">人の期待だけではなく、自分の価値観や本音も含めて選べているかを見る。</p>
-<p class="elem-line en-line">Measures: authorship of your choices — decisions made from your values and honest intent, not only others' expectations.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>世の中への貢献<span class="en">Contribution &amp; Meaning</span></h4></div>
-<p class="elem-line">自分が世の中や誰かに対して、何をしたいのか、どんな形で役に立ちたいのかを見る。</p>
-<p class="elem-line en-line">Measures: contribution — the difference you want to make, and whether your days are connected to it.</p>
-</div>
-</article>
-<article class="domain-card">
-<div class="domain-head"><span class="no en">05</span><h3>お金<span class="en">MONEY</span></h3><span class="taste en">Financial</span></div>
-<p class="domain-def">経済的な安定、自由、安心感。収入や支出の把握だけでなく、お金に対する不安、選択肢、自分に必要なものへ使う許可も含む領域。</p>
-<div class="elem">
-<div class="elem-head"><h4>安定（現在の入りと出）<span class="en">Clarity &amp; Control of the Present</span></h4></div>
-<p class="elem-line">今の収入、支出、固定費、日々のお金の流れをある程度把握できているかを見る。</p>
-<p class="elem-line en-line">Measures: command of the present — income, spending, fixed costs, and the daily flow of money, known well enough to steer.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>安心感（将来への備え）<span class="en">Security &amp; Provision for the Future</span></h4></div>
-<p class="elem-line">貯蓄、備え、将来の見通しがあり、未来のお金を考えたときに最低限の安心感があるかを見る。</p>
-<p class="elem-line en-line">Measures: provision — savings and a visible path ahead, so the future feels held rather than feared.</p>
-</div>
-<div class="elem">
-<div class="elem-head"><h4>自由（使い方とメンタリティ）<span class="en">Freedom &amp; Permission in Using Money</span></h4></div>
-<p class="elem-line">お金をどう使うか、自分に必要なものに許可を出せるか、お金に振り回されすぎていないかを見る。</p>
-<p class="elem-line en-line">Measures: freedom — money as a tool you direct, including permission to spend on what you genuinely need.</p>
-</div>
-</article>
-</div>
+<div class="measures-list" id="measuresList"></div>
 </section>
 
 <!-- how it works -->
@@ -296,8 +213,8 @@ footer.site.en{color:var(--navy-ink);}
 </div>
 <ul class="intro-list">
 <li><span class="n en">01</span><span>アクセスコードを入力する。詳細版は購入者向けの診断です。購入時に案内されたアクセスコードで開きます。</span></li>
-<li><span class="n en">02</span><span>全72問にA／Bで答える（5領域45問＋行動の傾向27問）。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。問いは5つの領域から順不同で出て、領域名や要素名は表示されません。</span></li>
-<li><span class="n en">03</span><span>五角形と要素別の結果を見る。5つの領域の五角形に加えて、15の要素それぞれのスコアと「何を見ているか」をその場で表示します。結果はコピー／テキストファイルで保存できます。</span></li>
+<li><span class="n en">02</span><span>マトリクス48セル＋行動の傾向27問に答える。各セルでは「どれだけ重視しているか」と「今どれだけ満たされているか」をそれぞれ5段階で選びます。</span></li>
+<li><span class="n en">03</span><span>五角形とマトリクスを見る。カテゴリ×要素のセルごとに充足度・重要度・ギャップを表示し、ギャップの大きいセルを明示します。結果はコピー／テキストファイルで保存できます。</span></li>
 </ul>
 </section>
 
@@ -323,12 +240,12 @@ footer.site.en{color:var(--navy-ink);}
 <div class="sec-head">
 <span class="sec-no en">01</span>
 <h2>診断について<span class="en">HOW IT WORKS</span></h2>
-<p>全72問・約8分。各問にAとB、2つの状態が出ます。そのあいだの5段階から、今の自分に最も近いものを選んでください。選ぶとそのまま次の問いへ進みます。</p>
+<p>全75画面・約13分。マトリクスの各セルでは「重視しているか」と「満たされているか」を分けて選び、行動の傾向ではA／Bの5段階で答えます。</p>
 </div>
 <ul class="intro-list">
-<li><span class="n en">72</span><span>問いは5つの領域から順不同で出ます。領域名や要素名は表示されません。直感で選んだ「今」が、そのまま現在地になります。</span></li>
-<li><span class="n en">A—B</span><span>5段階の目安は、Aにかなり近い／Aに近い／どちらともいえない／Bに近い／Bにかなり近い。正解はありません。</span></li>
-<li><span class="n en">15</span><span>結果では、5つの領域の五角形に加えて、15の要素それぞれのスコアと「何を見ているか」を表示します。</span></li>
+<li><span class="n en">48</span><span>カテゴリ×要素の48セルについて、重要度と充足度を分けて聞きます。重視しているのに満たされていないセルがギャップとして出ます。</span></li>
+<li><span class="n en">重視×充足</span><span>重要度と充足度は別々に選んでください。大事だけれど満たされていない、大事ではないので満たされていなくても気にならない、の違いが結果に出ます。</span></li>
+<li><span class="n en">27</span><span>行動の傾向27問から、行動が止まる理由・報酬設計・再開設計も出します。</span></li>
 </ul>
 <div class="start-row">
 <button class="btn" id="startBtn" type="button">詳細診断をはじめる <span aria-hidden="true">→</span></button>
@@ -342,21 +259,14 @@ footer.site.en{color:var(--navy-ink);}
 <h2>詳細診断<span class="en">DETAILED ASSESSMENT</span></h2>
 </div>
 <div class="quiz-body" id="questionView">
-<div class="q-meta"><span class="q-count en" id="qCount">Q 01 / 72</span></div>
+<div class="q-meta"><span class="q-count en" id="qCount">Q 01 / 75</span></div>
 <div class="progress-seg" id="progressSeg" aria-hidden="true"></div>
 <div id="qAnim">
 <p class="q-text" id="qText"></p>
-<div class="ab-choices">
-<div class="choice-card choice-a"><span class="cl en" aria-hidden="true">A</span><span class="ct" id="choiceA"></span></div>
-<div class="choice-card choice-b"><span class="cl en" aria-hidden="true">B</span><span class="ct" id="choiceB"></span></div>
-</div>
-<p class="slider-label">あなたの今に最も近いものを選んでください</p>
-<div class="slider-wrap" id="answers"></div>
-<div class="slider-caps" aria-hidden="true"><span>Aにかなり近い</span><span>どちらともいえない</span><span>Bにかなり近い</span></div>
-</div>
+<div id="pairArea"></div>
 <div class="quiz-nav">
 <button class="back-btn" id="backBtn" type="button">← もどる</button>
-<span class="hint">選ぶと次の問いへ進みます</span>
+<button class="btn" id="nextBtn" type="button">次へ →</button><span class="hint">両方選ぶと次へ進めます</span>
 </div>
 </div>
 </section>
@@ -366,10 +276,10 @@ footer.site.en{color:var(--navy-ink);}
 <div class="sec-head">
 <span class="sec-no en">03</span>
 <h2>結果<span class="en">YOUR ALIGNMENT — DETAILED</span></h2>
-<p>5つの領域と15の要素の現在地に加えて、行動が止まる理由・報酬設計・再開設計です。数字は順位づけではなく、今の状態を並べて見るためのものです。</p>
+<p>カテゴリ×要素マトリクスの充足度・重要度・ギャップに加えて、行動が止まる理由・報酬設計・再開設計です。数字は順位づけではなく、今の状態を並べて見るためのものです。</p>
 </div>
 <div class="result-score"><span id="totalScore">0</span><small class="of"> / 100</small></div>
-<p class="result-lead">総合スコアは5領域の平均です。下に、領域ごとのスコアと、その中にある3つの要素のスコアを並べています。各要素の「何を見ているか」とあわせて読んでください。</p>
+<p class="result-lead">総合スコアは5領域の充足度の平均です。下のマトリクスでは、セルごとに充足度（大きい数字）、重要度、ギャップを見ます。赤く囲まれたセルは、その領域でギャップが大きいところです。</p>
 <div class="result-layout">
 <figure class="radar-box">
 <svg id="radar" viewBox="0 0 260 260" width="100%" role="img" aria-label="5つの領域の五角形レーダーチャート"></svg>
@@ -397,115 +307,174 @@ var DOMAINS = [
   {
     "ja": "健康",
     "en": "HEALTH",
-    "taste": "Physical",
-    "def": "身体的・メンタル的なウェルビーイング。体調、気分、生活リズム、回復力など、毎日の土台となる状態を見る領域。",
-    "subs": [
+    "taste": "Body / Mind / Rhythm",
+    "def": "体・心・生活リズムという3つのカテゴリを、状態・回復・習慣という共通の要素で見る領域。",
+    "cats": [
       {
-        "ja": "体調・エネルギー",
-        "en": "Physical Vitality & Stamina",
-        "line": "日々の体力、気分の安定、朝の起きやすさ、今の生活が自分の心身に合っている感覚を見る。"
+        "ja": "体",
+        "en": "Body"
       },
       {
-        "ja": "生活リズム・健康習慣",
-        "en": "Rhythm & Daily Habits",
-        "line": "自分に合った生活リズムがあるか、健康のために続けている小さな習慣があるかを見る。"
+        "ja": "心",
+        "en": "Mind"
       },
       {
-        "ja": "回復・メンタル安定",
-        "en": "Mental Steadiness & Recovery",
-        "line": "疲れたときに休めるか、ストレスを感じたときに自分を整える方法があるかを見る。"
+        "ja": "生活リズム",
+        "en": "Daily Rhythm"
+      }
+    ],
+    "elems": [
+      {
+        "ja": "状態",
+        "en": "State"
+      },
+      {
+        "ja": "回復",
+        "en": "Recovery"
+      },
+      {
+        "ja": "習慣",
+        "en": "Habits"
       }
     ]
   },
   {
     "ja": "人間関係",
     "en": "RELATIONSHIPS",
-    "taste": "Familial & Social",
-    "def": "家族、友人、パートナー、職場、コミュニティとのつながり。安心して関われる感覚、ちょうどよい距離感、必要なときに助けを求められる力を見る領域。",
-    "subs": [
+    "taste": "Family / Partner / People Around You",
+    "def": "家族・パートナー・周りとの関わりという3つのカテゴリを、love & intimacy・trust・time・supportという共通の要素で見る領域。パートナーがいない場合は、最も近い一対一の関係で答えてください。",
+    "cats": [
       {
-        "ja": "安心できるつながり",
-        "en": "Love, Intimacy & Trust",
-        "line": "安心して話せる人、自分らしくいられる関係、会ったあとにあたたかさが残るつながりを見る。"
+        "ja": "家族",
+        "en": "Family"
       },
       {
-        "ja": "境界線・距離感",
-        "en": "Boundaries & Chosen Distance",
-        "line": "人との距離を自分で調整できるか、相手に合わせすぎずに関われるかを見る。"
+        "ja": "パートナー",
+        "en": "Partner"
       },
       {
-        "ja": "助けを求める力",
-        "en": "Asking for & Receiving Support",
-        "line": "困ったときに一人で抱え込まず、誰かに相談したり頼ったりできるかを見る。"
+        "ja": "周りとの関わり",
+        "en": "People Around You"
+      }
+    ],
+    "elems": [
+      {
+        "ja": "love & intimacy（愛情・親密さ）",
+        "en": "Love & Intimacy"
+      },
+      {
+        "ja": "trust（信頼）",
+        "en": "Trust"
+      },
+      {
+        "ja": "time（時間の使い方）",
+        "en": "Time"
+      },
+      {
+        "ja": "support（支え合い）",
+        "en": "Support"
       }
     ]
   },
   {
     "ja": "目標",
-    "en": "GOALS",
-    "taste": "Vocational & Mental",
-    "def": "自己実現や、やりたいことに向かう感覚。目標の明確さ、前進感、成長している実感を見る領域。",
-    "subs": [
+    "en": "AMBITIONS",
+    "taste": "Wants / Work & Challenge / Learning",
+    "def": "やりたいこと・仕事・挑戦・学びという3つのカテゴリを、情熱・進捗・自己実現感という共通の要素で見る領域。",
+    "cats": [
       {
         "ja": "やりたいこと",
-        "en": "Clarity of Direction",
-        "line": "今やりたいこと、気になること、今大切にしたいことが見えているかを見る。"
+        "en": "What You Want"
       },
       {
-        "ja": "目標への前進",
-        "en": "Achievement & Progress",
-        "line": "やりたいことや目標に向けて小さく動けているか、前に進んでいる感覚があるかを見る。"
+        "ja": "仕事・挑戦",
+        "en": "Work & Challenge"
       },
       {
-        "ja": "夢・自己実現",
-        "en": "Growth & Self-Realization",
-        "line": "夢、将来像、自分の成長につながる時間を持てているかを見る。"
+        "ja": "学び",
+        "en": "Learning"
+      }
+    ],
+    "elems": [
+      {
+        "ja": "情熱",
+        "en": "Passion"
+      },
+      {
+        "ja": "進捗",
+        "en": "Progress"
+      },
+      {
+        "ja": "自己実現感",
+        "en": "Self-Realization"
       }
     ]
   },
   {
-    "ja": "使命",
-    "en": "MISSION",
-    "taste": "Spiritual",
-    "def": "自分が負っている役割、責任、義務と、それに対する納得感。仕事上の責任だけでなく、家族、ケア、生活、コミュニティの中で担っている役割も含む領域。",
-    "subs": [
+    "ja": "責務",
+    "en": "RESPONSIBILITY",
+    "taste": "Family / Work / Society",
+    "def": "家族への責務・仕事の責務・社会への貢献という3つのカテゴリを、負担感・納得感・持続可能性という共通の要素で見る領域。負担感は、抱えられる範囲に収まっているかを見ます。",
+    "cats": [
       {
-        "ja": "義務・責任",
-        "en": "Roles & Responsibilities, Chosen",
-        "line": "家族、仕事、生活上の義務や責任を理解し、自分なりに納得して引き受けられているかを見る。"
+        "ja": "家族への責務",
+        "en": "Family Responsibility"
       },
       {
-        "ja": "自分の意思",
-        "en": "Living by Your Own Values",
-        "line": "人の期待だけではなく、自分の価値観や本音も含めて選べているかを見る。"
+        "ja": "仕事の責務",
+        "en": "Work Responsibility"
       },
       {
-        "ja": "世の中への貢献",
-        "en": "Contribution & Meaning",
-        "line": "自分が世の中や誰かに対して、何をしたいのか、どんな形で役に立ちたいのかを見る。"
+        "ja": "社会への貢献",
+        "en": "Contribution to Society"
+      }
+    ],
+    "elems": [
+      {
+        "ja": "負担感",
+        "en": "Burden"
+      },
+      {
+        "ja": "納得感",
+        "en": "Acceptance"
+      },
+      {
+        "ja": "持続可能性",
+        "en": "Sustainability"
       }
     ]
   },
   {
     "ja": "お金",
     "en": "MONEY",
-    "taste": "Financial",
-    "def": "経済的な安定、自由、安心感。収入や支出の把握だけでなく、お金に対する不安、選択肢、自分に必要なものへ使う許可も含む領域。",
-    "subs": [
+    "taste": "Income / Savings / Spending",
+    "def": "収入・貯蓄・支出という3つのカテゴリを、安定・安心・自由という共通の要素で見る領域。",
+    "cats": [
       {
-        "ja": "安定（現在の入りと出）",
-        "en": "Clarity & Control of the Present",
-        "line": "今の収入、支出、固定費、日々のお金の流れをある程度把握できているかを見る。"
+        "ja": "収入",
+        "en": "Income"
       },
       {
-        "ja": "安心感（将来への備え）",
-        "en": "Security & Provision for the Future",
-        "line": "貯蓄、備え、将来の見通しがあり、未来のお金を考えたときに最低限の安心感があるかを見る。"
+        "ja": "貯蓄",
+        "en": "Savings"
       },
       {
-        "ja": "自由（使い方とメンタリティ）",
-        "en": "Freedom & Permission in Using Money",
-        "line": "お金をどう使うか、自分に必要なものに許可を出せるか、お金に振り回されすぎていないかを見る。"
+        "ja": "支出",
+        "en": "Spending"
+      }
+    ],
+    "elems": [
+      {
+        "ja": "安定",
+        "en": "Stability"
+      },
+      {
+        "ja": "安心",
+        "en": "Security"
+      },
+      {
+        "ja": "自由",
+        "en": "Freedom"
       }
     ]
   }
@@ -514,362 +483,338 @@ var QUESTIONS = [
   {
     "id": 1,
     "d": 0,
-    "s": 0,
-    "t": "最近の気分や体調は",
-    "A": "安定している",
-    "B": "波が大きい"
+    "c": 0,
+    "e": 0,
+    "t": "最近の体の調子"
   },
   {
     "id": 2,
     "d": 0,
-    "s": 0,
-    "t": "朝起きたとき",
-    "A": "ある程度エネルギーがある",
-    "B": "すでに疲れている"
+    "c": 0,
+    "e": 1,
+    "t": "疲れた体の回復"
   },
   {
     "id": 3,
     "d": 0,
-    "s": 0,
-    "t": "今の生活は心身に",
-    "A": "合っている感じがする",
-    "B": "少し無理がある"
+    "c": 0,
+    "e": 2,
+    "t": "体を整える習慣"
   },
   {
     "id": 4,
     "d": 0,
-    "s": 1,
-    "t": "生活リズムは",
-    "A": "自分に合っている",
-    "B": "崩れがち"
+    "c": 1,
+    "e": 0,
+    "t": "最近の気分の状態"
   },
   {
     "id": 5,
     "d": 0,
-    "s": 1,
-    "t": "健康のためにしていることは",
-    "A": "何かしらある",
-    "B": "ほとんどない"
+    "c": 1,
+    "e": 1,
+    "t": "落ち込んだときの心の回復"
   },
   {
     "id": 6,
     "d": 0,
-    "s": 1,
-    "t": "眠る時間や休む時間を",
-    "A": "大切にできている",
-    "B": "後回しにしがち"
+    "c": 1,
+    "e": 2,
+    "t": "心を整える小さな習慣"
   },
   {
     "id": 7,
     "d": 0,
-    "s": 2,
-    "t": "疲れたとき",
-    "A": "休むことができる",
-    "B": "つい無理してしまう"
+    "c": 2,
+    "e": 0,
+    "t": "睡眠・起床など生活リズムの状態"
   },
   {
     "id": 8,
     "d": 0,
-    "s": 2,
-    "t": "忙しい中でも",
-    "A": "自分を整える時間がある",
-    "B": "自分のことは後回し"
+    "c": 2,
+    "e": 1,
+    "t": "崩れた生活リズムの立て直し"
   },
   {
     "id": 9,
     "d": 0,
-    "s": 2,
-    "t": "ストレスを感じたとき",
-    "A": "自分なりの整え方がある",
-    "B": "そのまま溜まりがち"
+    "c": 2,
+    "e": 2,
+    "t": "生活リズムを守る習慣"
   },
   {
     "id": 10,
     "d": 1,
-    "s": 0,
-    "t": "安心して話せる人は",
-    "A": "いる",
-    "B": "あまり思いつかない"
+    "c": 0,
+    "e": 0,
+    "t": "家族との愛情・親密さ"
   },
   {
     "id": 11,
     "d": 1,
-    "s": 0,
-    "t": "人と会った後は",
-    "A": "あたたかい気持ちになる",
-    "B": "どっと疲れる"
+    "c": 0,
+    "e": 1,
+    "t": "家族との信頼"
   },
   {
     "id": 12,
     "d": 1,
-    "s": 0,
-    "t": "人との関係の中で",
-    "A": "自分らしくいられる",
-    "B": "気を遣いすぎる"
+    "c": 0,
+    "e": 2,
+    "t": "家族と過ごす時間"
   },
   {
     "id": 13,
     "d": 1,
-    "s": 1,
-    "t": "大切な人との距離感は",
-    "A": "ちょうどいい",
-    "B": "近すぎる/遠すぎる"
+    "c": 0,
+    "e": 3,
+    "t": "家族との支え合い"
   },
   {
     "id": 14,
     "d": 1,
-    "s": 1,
-    "t": "人との関係で",
-    "A": "無理せずいられる",
-    "B": "合わせすぎてしまう"
+    "c": 1,
+    "e": 0,
+    "t": "パートナーとの愛情・親密さ"
   },
   {
     "id": 15,
     "d": 1,
-    "s": 1,
-    "t": "人の期待に対して",
-    "A": "自分の気持ちも大切にできる",
-    "B": "応えなきゃと思いすぎる"
+    "c": 1,
+    "e": 1,
+    "t": "パートナーとの信頼"
   },
   {
     "id": 16,
     "d": 1,
-    "s": 2,
-    "t": "必要なとき",
-    "A": "誰かの助けを求められる",
-    "B": "自分で抱えがち"
+    "c": 1,
+    "e": 2,
+    "t": "パートナーと過ごす時間"
   },
   {
     "id": 17,
     "d": 1,
-    "s": 2,
-    "t": "しんどいことは",
-    "A": "誰かと分かち合える",
-    "B": "一人で処理する"
+    "c": 1,
+    "e": 3,
+    "t": "パートナーとの支え合い"
   },
   {
     "id": 18,
     "d": 1,
-    "s": 2,
-    "t": "困ったとき相談できる場所は",
-    "A": "ある",
-    "B": "ほとんどない"
+    "c": 2,
+    "e": 0,
+    "t": "周りの人との愛情・親密さ"
   },
   {
     "id": 19,
-    "d": 2,
-    "s": 0,
-    "t": "今やりたいことは",
-    "A": "少しずつ見えている",
-    "B": "かなりぼんやりしている"
+    "d": 1,
+    "c": 2,
+    "e": 1,
+    "t": "周りの人との信頼"
   },
   {
     "id": 20,
-    "d": 2,
-    "s": 0,
-    "t": "今月大切にしたいことは",
-    "A": "ある程度わかっている",
-    "B": "よくわからない"
+    "d": 1,
+    "c": 2,
+    "e": 2,
+    "t": "周りの人と過ごす時間"
   },
   {
     "id": 21,
-    "d": 2,
-    "s": 0,
-    "t": "将来を考えると",
-    "A": "少し楽しみがある",
-    "B": "不安が先にくる"
+    "d": 1,
+    "c": 2,
+    "e": 3,
+    "t": "周りの人との支え合い"
   },
   {
     "id": 22,
     "d": 2,
-    "s": 1,
-    "t": "やりたいことに向けて",
-    "A": "小さく行動できている",
-    "B": "考えるだけで止まりがち"
+    "c": 0,
+    "e": 0,
+    "t": "やりたいことへの情熱"
   },
   {
     "id": 23,
     "d": 2,
-    "s": 1,
-    "t": "今月の自分は",
-    "A": "少し前に進んだ",
-    "B": "同じところを回っている"
+    "c": 0,
+    "e": 1,
+    "t": "やりたいことの進捗"
   },
   {
     "id": 24,
     "d": 2,
-    "s": 1,
-    "t": "新しいことを",
-    "A": "何か試せている",
-    "B": "まだ試せていない"
+    "c": 0,
+    "e": 2,
+    "t": "やりたいことによる自己実現感"
   },
   {
     "id": 25,
     "d": 2,
-    "s": 2,
-    "t": "自分の成長につながる時間は",
-    "A": "取れている",
-    "B": "後回しになっている"
+    "c": 1,
+    "e": 0,
+    "t": "仕事・挑戦への情熱"
   },
   {
     "id": 26,
     "d": 2,
-    "s": 2,
-    "t": "人と比べることは",
-    "A": "あまり引っ張られない",
-    "B": "つい比べてしまう"
+    "c": 1,
+    "e": 1,
+    "t": "仕事・挑戦の進捗"
   },
   {
     "id": 27,
     "d": 2,
-    "s": 2,
-    "t": "今の努力は未来に",
-    "A": "つながっている感じがある",
-    "B": "つながりが見えにくい"
+    "c": 1,
+    "e": 2,
+    "t": "仕事・挑戦による自己実現感"
   },
   {
     "id": 28,
-    "d": 3,
-    "s": 0,
-    "t": "今担っている役割は",
-    "A": "理解できている",
-    "B": "散らかっている感じがする"
+    "d": 2,
+    "c": 2,
+    "e": 0,
+    "t": "学びへの情熱"
   },
   {
     "id": 29,
-    "d": 3,
-    "s": 0,
-    "t": "家族や仕事への責任に",
-    "A": "自分なりの納得感がある",
-    "B": "背負わされている感じがある"
+    "d": 2,
+    "c": 2,
+    "e": 1,
+    "t": "学びの進捗"
   },
   {
     "id": 30,
-    "d": 3,
-    "s": 0,
-    "t": "やるべきことを",
-    "A": "自分で選んでいる感覚がある",
-    "B": "追われている感じが強い"
+    "d": 2,
+    "c": 2,
+    "e": 2,
+    "t": "学びによる自己実現感"
   },
   {
     "id": 31,
     "d": 3,
-    "s": 1,
-    "t": "今の生活や仕事は価値観と",
-    "A": "大きくズレていない",
-    "B": "ズレを感じる"
+    "c": 0,
+    "e": 0,
+    "t": "家族への責務の負担感"
   },
   {
     "id": 32,
     "d": 3,
-    "s": 1,
-    "t": "迷ったとき",
-    "A": "自分なりの判断軸がある",
-    "B": "人の期待に流されがち"
+    "c": 0,
+    "e": 1,
+    "t": "家族への責務への納得感"
   },
   {
     "id": 33,
     "d": 3,
-    "s": 1,
-    "t": "自分の本音は",
-    "A": "見失わずにいられる",
-    "B": "後回しになりがち"
+    "c": 0,
+    "e": 2,
+    "t": "家族への責務の持続可能性"
   },
   {
     "id": 34,
     "d": 3,
-    "s": 2,
-    "t": "今やっていることに",
-    "A": "意味を感じる瞬間がある",
-    "B": "何のためかわからなくなる"
+    "c": 1,
+    "e": 0,
+    "t": "仕事の責務の負担感"
   },
   {
     "id": 35,
     "d": 3,
-    "s": 2,
-    "t": "自分の役割は",
-    "A": "誰かの役に立っている感じがある",
-    "B": "役に立っている実感が薄い"
+    "c": 1,
+    "e": 1,
+    "t": "仕事の責務への納得感"
   },
   {
     "id": 36,
     "d": 3,
-    "s": 2,
-    "t": "責任や役割との向き合い方は",
-    "A": "健やかに向き合えている",
-    "B": "重たく感じる"
+    "c": 1,
+    "e": 2,
+    "t": "仕事の責務の持続可能性"
   },
   {
     "id": 37,
-    "d": 4,
-    "s": 0,
-    "t": "今のお金の状態は",
-    "A": "ある程度把握できている",
-    "B": "あまり見えていない"
+    "d": 3,
+    "c": 2,
+    "e": 0,
+    "t": "社会への貢献の負担感"
   },
   {
     "id": 38,
-    "d": 4,
-    "s": 0,
-    "t": "収入・支出・貯蓄のバランスは",
-    "A": "見直せている",
-    "B": "見ないままになりがち"
+    "d": 3,
+    "c": 2,
+    "e": 1,
+    "t": "社会への貢献への納得感"
   },
   {
     "id": 39,
-    "d": 4,
-    "s": 0,
-    "t": "お金のことを",
-    "A": "避けずに見られる",
-    "B": "なるべく見たくない"
+    "d": 3,
+    "c": 2,
+    "e": 2,
+    "t": "社会への貢献の持続可能性"
   },
   {
     "id": 40,
     "d": 4,
-    "s": 1,
-    "t": "将来のお金を考えると",
-    "A": "最低限の安心感がある",
-    "B": "けっこう不安になる"
+    "c": 0,
+    "e": 0,
+    "t": "収入の安定"
   },
   {
     "id": 41,
     "d": 4,
-    "s": 1,
-    "t": "日々のお金の使い方に",
-    "A": "大きな不安は少ない",
-    "B": "不安が出やすい"
+    "c": 0,
+    "e": 1,
+    "t": "収入への安心"
   },
   {
     "id": 42,
     "d": 4,
-    "s": 1,
-    "t": "お金の不安は日常の判断を",
-    "A": "支配しすぎていない",
-    "B": "かなり左右している"
+    "c": 0,
+    "e": 2,
+    "t": "収入の自由度"
   },
   {
     "id": 43,
     "d": 4,
-    "s": 2,
-    "t": "必要な学びや体験にお金を使うことを",
-    "A": "許可できる",
-    "B": "罪悪感が出やすい"
+    "c": 1,
+    "e": 0,
+    "t": "貯蓄の安定"
   },
   {
     "id": 44,
     "d": 4,
-    "s": 2,
-    "t": "お金だけでなく価値観に合う選択も",
-    "A": "考えられている",
-    "B": "お金だけで決めがち"
+    "c": 1,
+    "e": 1,
+    "t": "貯蓄への安心"
   },
   {
     "id": 45,
     "d": 4,
-    "s": 2,
-    "t": "今月のお金との関係は",
-    "A": "少し安心感がある",
-    "B": "振り回されている感じがある"
+    "c": 1,
+    "e": 2,
+    "t": "貯蓄の自由度"
+  },
+  {
+    "id": 46,
+    "d": 4,
+    "c": 2,
+    "e": 0,
+    "t": "支出の安定"
+  },
+  {
+    "id": 47,
+    "d": 4,
+    "c": 2,
+    "e": 1,
+    "t": "支出への安心"
+  },
+  {
+    "id": 48,
+    "d": 4,
+    "c": 2,
+    "e": 2,
+    "t": "支出の自由度"
   }
 ];
 
@@ -956,12 +901,12 @@ var layers=[
 {name:"層3：環境との相性",score:layer3,text:"環境負荷の上位は「"+catItems("env")[0].key+"」です。今のフェーズでは行動1回あたりのコストが重く、頻度を落とすか形を変えないと続かない可能性があります。能力の問題ではなく環境の問題として見てください。"}
 ].sort(function(a,b){return b.score-a.score;});
 var restartKey=catItems("avoid").concat(catItems("risk")).sort(function(a,b){return b.score-a.score;})[0].key;
-var vals=Object.keys(answers).map(function(k){return answers[k];});
+var vals=[];Object.keys(answers).forEach(function(k){var v=answers[k];if(v&&typeof v==="object"){vals.push(v.importance,v.fulfillment);}else{vals.push(v);}});
 var counts={}; vals.forEach(function(v){counts[v]=(counts[v]||0)+1;});
 var maxShare=Math.max.apply(null,Object.keys(counts).map(function(k){return counts[k];}))/vals.length;
 var reliability=Math.max(0,Math.min(10,Math.round(9-(maxShare>0.7?3:maxShare>0.55?1.5:0))));
-var thinking=Math.round((r.domains[2]+r.sub[3][1])/2);
-var execution=Math.round((r.sub[2][1]+(100-detailScore("history","止まると長い")))/2);
+var thinking=Math.round((r.domains[2]+r.elemAvg[3][1])/2);
+var execution=Math.round((r.elemAvg[2][1]+(100-detailScore("history","止まると長い")))/2);
 var type=(thinking>=60&&execution>=60)?"構想実現型":(thinking>=60?"洞察分析型":(execution>=60?"実行推進型":"実務運用型"));
 return {switches:switches,top:top,goals:goals,layers:layers,restartKey:restartKey,reliability:reliability,thinking:thinking,execution:execution,type:type};
 }
@@ -1019,83 +964,91 @@ progressSeg.innerHTML = "";
 order.forEach(function(){ var s = document.createElement("i"); progressSeg.appendChild(s);});
 }
 function pad(n){ return (n < 10? "0": "") + n;}
+
+function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderMeasures(){
+var wrap=el("measuresList"); if(!wrap) return;
+wrap.innerHTML=DOMAINS.map(function(d,di){
+var head="<tr><th>カテゴリ＼要素</th>"+d.elems.map(function(e){return "<th>"+escHtml(e.ja)+"<br><span class='cell-meta'>"+escHtml(e.en)+"</span></th>";}).join("")+"</tr>";
+var rows=d.cats.map(function(c){return "<tr><td class='cat'>"+escHtml(c.ja)+"<br><span class='cell-meta'>"+escHtml(c.en)+"</span></td>"+d.elems.map(function(e){return "<td>"+escHtml(c.ja)+" × "+escHtml(e.ja)+"<div class='cell-meta'>重視しているか／満たされているか</div></td>";}).join("")+"</tr>";}).join("");
+return "<article class='domain-card'><div class='domain-head'><span class='no en'>"+pad(di+1)+"</span><h3>"+escHtml(d.ja)+"<span class='en'>"+escHtml(d.en)+"</span></h3><span class='taste en'>"+escHtml(d.taste)+"</span></div><p class='domain-def'>"+escHtml(d.def)+"</p><div class='matrix-wrap'><table class='matrix'>"+head+rows+"</table></div></article>";
+}).join("");
+}
+function sliderHtml(kind,labelA,labelB,current){
+var steps=kind==="importance"?[{v:5,l:"とても重視している"},{v:4,l:"重視している"},{v:3,l:"どちらともいえない"},{v:2,l:"あまり重視していない"},{v:1,l:"重視していない"}]:(kind==="fulfillment"?[{v:5,l:"満たされている"},{v:4,l:"やや満たされている"},{v:3,l:"どちらともいえない"},{v:2,l:"あまり満たされていない"},{v:1,l:"満たされていない"}]:STEPS);
+return "<div class='slider-wrap'><span class='slider-end a' aria-hidden='true'>A</span><div class='slider-track'>"+steps.map(function(s){return "<button type='button' class='ans-btn' data-kind='"+kind+"' data-v='"+s.v+"' aria-pressed='"+(current===s.v)+"' aria-label='"+s.l+"'></button>";}).join("")+"</div><span class='slider-end b' aria-hidden='true'>B</span></div><div class='slider-caps' aria-hidden='true'><span>"+labelA+"</span><span>どちらともいえない</span><span>"+labelB+"</span></div>";
+}
 function renderQuestion(){
-var q = order[pos] < QUESTIONS.length ? QUESTIONS[order[pos]] : DETAIL_QUESTIONS[order[pos] - QUESTIONS.length];
-qText.textContent = q.t;
-choiceA.textContent = q.A;
-choiceB.textContent = q.B;
-qCount.innerHTML = "Q " + pad(pos + 1) + " / " + order.length;
-var segs = progressSeg.children;
-for (var i = 0; i < segs.length; i++) {
-var qi = order[i] < QUESTIONS.length ? QUESTIONS[order[i]] : DETAIL_QUESTIONS[order[i] - QUESTIONS.length];
-segs[i].className = answers[qi.id]!= null? "done": (i === pos? "now": "");
+var isMatrix=order[pos]<QUESTIONS.length;
+var q=isMatrix?QUESTIONS[order[pos]]:DETAIL_QUESTIONS[order[pos]-QUESTIONS.length];
+qCount.innerHTML="Q "+pad(pos+1)+" / "+order.length;
+var segs=progressSeg.children;
+for(var i=0;i<segs.length;i++){var qi=order[i]<QUESTIONS.length?QUESTIONS[order[i]]:DETAIL_QUESTIONS[order[i]-QUESTIONS.length];segs[i].className=answers[qi.id]!=null?"done":(i===pos?"now":"");}
+backBtn.disabled=pos===0;
+var area=el("pairArea");
+if(isMatrix){
+var d=DOMAINS[q.d],cat=d.cats[q.c],elem=d.elems[q.e];
+var cur=answers[q.id]||{};
+qText.textContent=q.t;
+area.innerHTML="<p class='slider-label'>"+escHtml(d.ja)+"｜"+escHtml(cat.ja)+" × "+escHtml(elem.ja)+"</p>"
++"<div class='pair-block'><p class='pair-label'><span>1</span>これは、あなたにとってどれだけ大事ですか？</p>"+sliderHtml("importance","とても大事","大事ではない",cur.importance)+"</div>"
++"<div class='pair-block'><p class='pair-label'><span>2</span>今、それはどれだけ満たされていますか？</p>"+sliderHtml("fulfillment","満たされている","満たされていない",cur.fulfillment)+"</div>";
+el("nextBtn").disabled=!(cur.importance&&cur.fulfillment);
+area.querySelectorAll(".ans-btn").forEach(function(b){b.addEventListener("click",function(){
+var a=answers[q.id]||{};a[b.dataset.kind]=Number(b.dataset.v);answers[q.id]=a;
+area.querySelectorAll("[data-kind='"+b.dataset.kind+"']").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+el("nextBtn").disabled=!(a.importance&&a.fulfillment);
+if(a.importance&&a.fulfillment&&!advancing){advancing=true;setTimeout(function(){advancing=false;advance();},260);}
+});});
+}else{
+qText.textContent=q.t;
+area.innerHTML="<div class='ab-choices'><div class='choice-card choice-a'><span class='cl en' aria-hidden='true'>A</span><span class='ct'>"+escHtml(q.A)+"</span></div><div class='choice-card choice-b'><span class='cl en' aria-hidden='true'>B</span><span class='ct'>"+escHtml(q.B)+"</span></div></div><p class='slider-label'>あなたの今に最も近いものを選んでください</p>"+sliderHtml("detail","Aにかなり近い","Bにかなり近い",answers[q.id]);
+el("nextBtn").disabled=answers[q.id]==null;
+area.querySelectorAll(".ans-btn").forEach(function(b){b.addEventListener("click",function(){
+answers[q.id]=Number(b.dataset.v);
+area.querySelectorAll(".ans-btn").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+el("nextBtn").disabled=false;
+if(!advancing){advancing=true;setTimeout(function(){advancing=false;advance();},190);}
+});});
 }
-backBtn.disabled = pos === 0;
-answersBox.innerHTML = "";
-var endA = document.createElement("span");
-endA.className = "slider-end a"; endA.setAttribute("aria-hidden","true"); endA.textContent = "A";
-answersBox.appendChild(endA);
-var track = document.createElement("div");
-track.className = "slider-track";
-STEPS.forEach(function(s){
-var b = document.createElement("button");
-b.type = "button";
-b.className = "ans-btn";
-b.setAttribute("aria-pressed", answers[q.id] === s.v? "true": "false");
-b.setAttribute("aria-label", s.label);
-b.addEventListener("click", function(){
-if (advancing) return;
-advancing = true;
-answers[q.id] = s.v;
-track.querySelectorAll(".ans-btn").forEach(function(x){ x.setAttribute("aria-pressed","false");});
-b.setAttribute("aria-pressed","true");
-setTimeout(function(){
-advancing = false;
-if (pos < order.length - 1) {
-pos++;
-qAnim.classList.remove("q-anim"); void qAnim.offsetWidth; qAnim.classList.add("q-anim");
-renderQuestion();
-} else {
-showResult();
 }
-}, 190);
-});
-track.appendChild(b);
-});
-answersBox.appendChild(track);
-var endB = document.createElement("span");
-endB.className = "slider-end b"; endB.setAttribute("aria-hidden","true"); endB.textContent = "B";
-answersBox.appendChild(endB);
+function advance(){
+if(pos<order.length-1){pos++;qAnim.classList.remove("q-anim");void qAnim.offsetWidth;qAnim.classList.add("q-anim");renderQuestion();}
+else{showResult();}
 }
 backBtn.addEventListener("click", function(){
 if (pos > 0) { pos--; renderQuestion();}
 });
 el("startBtn").addEventListener("click", startQuiz);
+el("nextBtn").addEventListener("click", function(){ if(!el("nextBtn").disabled) advance(); });
+renderMeasures();
 
 /* ---- scoring ----
 question score = value / 5 * 100
 subdomain score = mean of its 3 question scores
 domain score = mean of its 3 subdomain scores
 overall = mean of the 5 domain scores */
+
 function computeScores(){
-var sub = DOMAINS.map(function(){ return [null, null, null];});
-var sums = DOMAINS.map(function(){ return [0, 0, 0];});
-var counts = DOMAINS.map(function(){ return [0, 0, 0];});
+var matrix=DOMAINS.map(function(d){return d.cats.map(function(){return d.elems.map(function(){return null;});});});
 QUESTIONS.forEach(function(q){
-if (answers[q.id] == null) return;
-sums[q.d][q.s] += answers[q.id] / 5 * 100;
-counts[q.d][q.s] += 1;
+var a=answers[q.id]; if(!a) return;
+var fulfillment=a.fulfillment/5*100;
+var importance=a.importance/5*100;
+var gap=Math.round(((a.importance-1)/4)*(100-fulfillment));
+matrix[q.d][q.c][q.e]={fulfillment:fulfillment,importance:importance,gap:gap,cat:DOMAINS[q.d].cats[q.c].ja,elem:DOMAINS[q.d].elems[q.e].ja,domain:DOMAINS[q.d].ja};
 });
-var domainScores = DOMAINS.map(function(_, d){
-var vals = [];
-for (var s = 0; s < 3; s++) {
-sub[d][s] = counts[d][s]? sums[d][s] / counts[d][s]: 0;
-vals.push(sub[d][s]);
-}
-return vals.reduce(function(a,b){ return a + b;}, 0) / vals.length;
+function avg(vals){return vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;}
+var catAvg=[],elemAvg=[],domainScores=[],allCells=[];
+DOMAINS.forEach(function(d,di){
+catAvg[di]=d.cats.map(function(_,ci){return avg(matrix[di][ci].map(function(x){return x?x.fulfillment:0;}));});
+elemAvg[di]=d.elems.map(function(_,ei){return avg(matrix[di].map(function(row){return row[ei]?row[ei].fulfillment:0;}));});
+var cells=[];matrix[di].forEach(function(row){row.forEach(function(x){if(x){cells.push(x);allCells.push(x);}});});
+domainScores[di]=avg(cells.map(function(x){return x.fulfillment;}));
 });
-var overall = domainScores.reduce(function(a,b){ return a + b;}, 0) / domainScores.length;
-return { sub: sub, domains: domainScores, overall: overall};
+var overall=avg(domainScores);
+var topGaps=allCells.slice().sort(function(a,b){return b.gap-a.gap;}).slice(0,5);
+return {matrix:matrix,catAvg:catAvg,elemAvg:elemAvg,domains:domainScores,overall:overall,topGaps:topGaps};
 }
 
 /* ---- radar ---- */
@@ -1194,33 +1147,30 @@ card.appendChild(def);
 lines.push(" " + dScore + " / 100");
 lines.push(d.def);
 
-d.subs.forEach(function(s, si){
-var sScore = Math.round(r.sub[di][si]);
-var elem = document.createElement("div"); elem.className = "elem";
-var eh = document.createElement("div"); eh.className = "elem-head";
-var h4 = document.createElement("h4");
-h4.appendChild(document.createTextNode(s.ja));
-var een = document.createElement("span"); een.className = "en"; een.textContent = s.en;
-h4.appendChild(een);
-var esc = document.createElement("span"); esc.className = "elem-score";
-esc.appendChild(document.createTextNode(sScore));
-var esm = document.createElement("small"); esm.textContent = " / 100"; esc.appendChild(esm);
-eh.appendChild(h4); eh.appendChild(esc);
-elem.appendChild(eh);
-var ebar = document.createElement("div"); ebar.className = "bar";
-var efill = document.createElement("i"); efill.style.width = sScore + "%";
-ebar.appendChild(efill); elem.appendChild(ebar);
-var line = document.createElement("p"); line.className = "elem-line"; line.textContent = s.line;
-elem.appendChild(line);
-card.appendChild(elem);
 
-lines.push(" " + s.ja + ": " + sScore + " / 100 — " + s.line);
+var maxGap=0;r.matrix[di].forEach(function(row){row.forEach(function(x){if(x&&x.gap>maxGap)maxGap=x.gap;});});
+var table=document.createElement("div");table.className="matrix-wrap";
+var html="<table class='matrix'><tr><th>カテゴリ＼要素</th>"+d.elems.map(function(e,ei){return "<th>"+escHtml(e.ja)+"<br><span class='cell-meta'>充足平均 "+Math.round(r.elemAvg[di][ei])+"</span></th>";}).join("")+"</tr>";
+d.cats.forEach(function(c,ci){
+html+="<tr><td class='cat'>"+escHtml(c.ja)+"<br><span class='cell-meta'>充足平均 "+Math.round(r.catAvg[di][ci])+"</span></td>";
+d.elems.forEach(function(e,ei){var x=r.matrix[di][ci][ei];var cls=x&&x.gap===maxGap&&maxGap>=20?" class='gap-high'":"";
+html+="<td"+cls+"><div class='cell-score'>"+Math.round(x.fulfillment)+"</div><div class='cell-meta'>充足度<br>重要度 "+Math.round(x.importance)+"<br>ギャップ "+x.gap+"</div></td>";
+lines.push(" "+c.ja+" × "+e.ja+": 充足度 "+Math.round(x.fulfillment)+" / 重要度 "+Math.round(x.importance)+" / ギャップ "+x.gap);
 });
+html+="</tr>";
+});
+html+="</table>";table.innerHTML=html;card.appendChild(table);
+var domainTop=r.matrix[di].reduce(function(a,row){return a.concat(row);},[]).filter(Boolean).sort(function(a,b){return b.gap-a.gap;})[0];
+var note=document.createElement("p");note.className="gap-note";
+note.textContent="この領域でギャップが大きいのは「"+domainTop.cat+" × "+domainTop.elem+"」（重要度 "+Math.round(domainTop.importance)+"、充足度 "+Math.round(domainTop.fulfillment)+"、ギャップ "+domainTop.gap+"）です。重視しているのに満たされていないところとして見てください。";
+card.appendChild(note);
+lines.push(" ギャップ最大: "+domainTop.cat+" × "+domainTop.elem+"（ギャップ "+domainTop.gap+"）");
 lines.push("");
 wrap.appendChild(card);
 });
 
 
+lines.push("ギャップ上位: "+r.topGaps.map(function(x){return x.domain+"｜"+x.cat+" × "+x.elem+"（"+x.gap+"）";}).join("、"));
 var det = computeDetail(r);
 var dr = el("detailReport"); dr.innerHTML = "";
 function detailCard(title, bodyHtml){
@@ -1229,7 +1179,7 @@ var h=document.createElement("div"); h.className="domain-head";
 var h3=document.createElement("h3"); h3.textContent=title; h.appendChild(h3); c.appendChild(h);
 var d=document.createElement("div"); d.innerHTML=bodyHtml; c.appendChild(d); dr.appendChild(c);
 }
-detailCard("タイプと2軸スコア","<p class='domain-def'>タイプ：<b>"+det.type+"</b>（思考整理力 "+det.thinking+" × 実行力 "+det.execution+"）</p><p class='elem-line'>表の顔はタイプと2軸、5領域×3要素の詳細は上の現在地で見ます。優劣ではなく、今の環境・フェーズとの相性として読んでください。</p>");
+detailCard("タイプと2軸スコア","<p class='domain-def'>タイプ：<b>"+det.type+"</b>（思考整理力 "+det.thinking+" × 実行力 "+det.execution+"）</p><p class='elem-line'>表の顔はタイプと2軸、カテゴリ×要素マトリクスの詳細は上の現在地で見ます。優劣ではなく、今の環境・フェーズとの相性として読んでください。</p>");
 var layersHtml="<p class='domain-def'>主因は <b>"+det.layers[0].name+"</b> です。断定ではなく、傾向として出ている組み合わせです。</p>";
 det.layers.forEach(function(l){layersHtml+="<div class='elem'><div class='elem-head'><h4>"+l.name+"</h4><span class='elem-score'>"+Math.round(l.score)+"<small> / 100</small></span></div><p class='elem-line'>"+l.text+"</p></div>";});
 detailCard("行動が止まる理由（3層）",layersHtml);
